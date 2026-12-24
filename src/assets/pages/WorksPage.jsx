@@ -182,13 +182,25 @@ const WorksPage = () => {
                       </a>
                     </div>
 
-                    {/* Action Button */}
-                    <div className="flex items-center gap-2">
+                    {/* Action Buttons */}
+                    <div className="flex items-center gap-2 shrink-0 mt-1">
+                      {project.live && (
+                        <a
+                          href={project.live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Open live website for ${project.title}`}
+                          className="px-2.5 h-9 sm:h-11 border border-gray-300 dark:border-gray-800 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all font-mono text-[10px] uppercase tracking-wider font-semibold cursor-pointer whitespace-nowrap"
+                          title="Open Live Website"
+                        >
+                          Live &#8599;
+                        </a>
+                      )}
                       <a
                         href={`/works/${project.slug}`}
                         onClick={(e) => handleProjectClick(e, project.slug)}
                         aria-label={`Read case study for ${project.title}`}
-                        className="w-9 h-9 sm:w-11 sm:h-11 border border-gray-300 dark:border-gray-800 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all shrink-0 mt-1 font-mono text-xs cursor-pointer"
+                        className="w-9 h-9 sm:w-11 sm:h-11 border border-gray-300 dark:border-gray-800 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all shrink-0 font-mono text-xs cursor-pointer"
                         title="View Case Study"
                       >
                         <FiArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5" />

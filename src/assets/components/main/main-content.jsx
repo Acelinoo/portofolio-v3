@@ -6,27 +6,29 @@ const MainContent = () => {
     <div className="flex flex-col-reverse md:flex-row items-center justify-center min-h-screen px-6 md:px-8 text-center md:text-left relative overflow-hidden pt-24 md:pt-0 pb-16 md:pb-0">
       {/* Konten Teks */}
       <div className="mt-8 md:mt-0 md:mr-12 z-10">
-        {/* Teks Nama dengan Masked Slide-Up */}
-        <div className="overflow-hidden">
-          <motion.h1
-            initial={{ y: 70, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-wide leading-tight text-gray-900 dark:text-white"
-          >
-            MARCHELINO
-          </motion.h1>
-        </div>
-        <div className="overflow-hidden mt-1">
-          <motion.h1
-            initial={{ y: 70, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-wide leading-tight text-gray-900 dark:text-white"
-          >
-            KURNIAWAN
-          </motion.h1>
-        </div>
+        {/* Teks Nama dengan Masked Slide-Up (Single H1 for SEO/Accessibility) */}
+        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-wide leading-tight text-gray-900 dark:text-white">
+          <span className="block overflow-hidden">
+            <motion.span
+              initial={{ y: 70, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+              className="block"
+            >
+              MARCHELINO
+            </motion.span>
+          </span>
+          <span className="block overflow-hidden mt-1">
+            <motion.span
+              initial={{ y: 70, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              className="block"
+            >
+              KURNIAWAN
+            </motion.span>
+          </span>
+        </h1>
 
         {/* Subtitle & Animated Line */}
         <div className="mt-4 flex justify-center md:justify-start">
@@ -63,7 +65,7 @@ const MainContent = () => {
           aria-hidden="true"
           width="224"
           height="288"
-          fetchpriority="high"
+          fetchPriority="high"
           decoding="sync"
           className="absolute top-3 left-3 opacity-20 dark:opacity-10 w-full transition-all duration-500 group-hover:top-0 group-hover:left-0 pointer-events-none"
         />
@@ -72,11 +74,20 @@ const MainContent = () => {
           alt="Acelino (Marchelino Kurniawan) - Web Designer & Frontend Developer"
           width="224"
           height="288"
-          fetchpriority="high"
+          fetchPriority="high"
           decoding="sync"
           className="relative z-10 w-full transition-all duration-500 group-hover:scale-105"
         />
       </motion.div>
+
+      {/* Subtle Scroll Cue */}
+      <a
+        href="#about"
+        aria-label="Scroll to About section"
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 font-mono text-[10px] tracking-[0.25em] uppercase text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+      >
+        Scroll ↓
+      </a>
     </div>
   );
 };

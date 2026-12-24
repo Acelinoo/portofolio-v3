@@ -206,7 +206,13 @@ const ProjectDetail = () => {
         </div>
 
         {/* 2-Column Editorial Breakdown */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 sm:gap-16 lg:gap-20 mb-20 sm:mb-28 border-b border-gray-200 dark:border-gray-800 pb-16 sm:pb-24">
+        <div
+          className={`grid grid-cols-1 lg:grid-cols-12 gap-12 sm:gap-16 lg:gap-20 ${
+            Array.isArray(project.features) && project.features.length > 0
+              ? 'mb-16 sm:mb-20'
+              : 'mb-20 sm:mb-28 border-b border-gray-200 dark:border-gray-800 pb-16 sm:pb-24'
+          }`}
+        >
           {/* Column 1: The Brief */}
           <div className="lg:col-span-6 space-y-4">
             <span className="font-mono text-xs uppercase tracking-widest text-gray-400 font-semibold block mb-2">
@@ -218,9 +224,13 @@ const ProjectDetail = () => {
             >
               Project Overview &amp; Objective
             </SplitLineReveal>
-            <p className="text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-300 font-sans leading-relaxed">
-              {project.brief}
-            </p>
+            <div className="space-y-4">
+              {(Array.isArray(project.brief) ? project.brief : [project.brief].filter(Boolean)).map((paragraph, idx) => (
+                <p key={idx} className="text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-300 font-sans leading-relaxed">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
           </div>
 
           {/* Column 2: Challenge & Solution */}
@@ -234,11 +244,45 @@ const ProjectDetail = () => {
             >
               Engineering &amp; Architecture
             </SplitLineReveal>
-            <p className="text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-300 font-sans leading-relaxed">
-              {project.challenge}
-            </p>
+            <div className="space-y-4">
+              {(Array.isArray(project.challenge) ? project.challenge : [project.challenge].filter(Boolean)).map((paragraph, idx) => (
+                <p key={idx} className="text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-300 font-sans leading-relaxed">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
           </div>
         </div>
+
+        {/* Key Features & Deliverables */}
+        {Array.isArray(project.features) && project.features.length > 0 && (
+          <div className="mb-20 sm:mb-28 border-t border-b border-gray-200 dark:border-gray-800 py-14 sm:py-20">
+            <span className="font-mono text-xs uppercase tracking-widest text-gray-400 font-semibold block mb-2">
+              (03) — KEY FEATURES &amp; DELIVERABLES
+            </span>
+            <SplitLineReveal
+              as="h2"
+              className="text-2xl sm:text-3xl font-bold font-sans tracking-tight text-gray-900 dark:text-white mb-8 sm:mb-10"
+            >
+              What Was Built
+            </SplitLineReveal>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+              {project.features.map((feature, idx) => (
+                <div
+                  key={idx}
+                  className="border border-gray-200 dark:border-gray-800 p-5 sm:p-6 flex items-start gap-4"
+                >
+                  <span className="font-mono text-xs font-bold text-gray-400 shrink-0 mt-0.5">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <p className="text-sm sm:text-base text-gray-700 dark:text-gray-300 font-sans leading-relaxed">
+                    {feature}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Next / Previous Project Navigation */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 pt-6">

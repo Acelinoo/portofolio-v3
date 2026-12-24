@@ -1,78 +1,13 @@
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React from 'react';
 import { FiFileText, FiAward, FiExternalLink } from 'react-icons/fi';
 import SplitLineReveal from '../animations/SplitLineReveal';
 
-gsap.registerPlugin(ScrollTrigger);
-
 const About = () => {
-  const sectionRef = useRef(null);
-  const contentRef = useRef(null);
-  const overlayRef = useRef(null);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    const content = contentRef.current;
-    const overlay = overlayRef.current;
-
-    if (!section || !content || !overlay) return;
-
-    const ctx = gsap.context(() => {
-      // Saat section About ditinggalkan, layar menggelap secara mulus & konten meredup
-      gsap.fromTo(
-        overlay,
-        { opacity: 0 },
-        {
-          opacity: 0.95,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: section,
-            start: 'center top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        }
-      );
-
-      gsap.fromTo(
-        content,
-        { opacity: 1, scale: 1 },
-        {
-          opacity: 0.05,
-          scale: 0.95,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: section,
-            start: 'center top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        }
-      );
-    }, section);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <div
-      ref={sectionRef}
-      className="relative w-full flex items-center justify-center bg-black text-white py-20 md:py-28 lg:py-36 px-4 sm:px-6 overflow-hidden"
-    >
-      {/* Darkening Overlay saat meninggalkan section About */}
-      <div
-        ref={overlayRef}
-        className="absolute inset-0 bg-black pointer-events-none z-20 opacity-0 will-change-transform"
-        aria-hidden="true"
-      />
-
+    <div className="relative w-full flex items-center justify-center bg-black text-white py-20 md:py-28 lg:py-36 px-4 sm:px-6 overflow-hidden">
       {/* Main Content Area */}
-      <div
-        ref={contentRef}
-        className="w-full max-w-7xl mx-auto flex flex-col-reverse lg:flex-row items-center justify-between px-4 sm:px-8 md:px-12 lg:px-16 gap-10 lg:gap-20 relative z-10 will-change-transform"
-      >
-        {/* Teks Kiri: Large & Long Typography with GSAP Line Splits on Scroll */}
+      <div className="w-full max-w-7xl mx-auto flex flex-col-reverse lg:flex-row items-center justify-between px-4 sm:px-8 md:px-12 lg:px-16 gap-10 lg:gap-20 relative z-10">
+        {/* Teks Kiri */}
         <div className="lg:w-3/5 w-full text-left">
           {/* Section Tag + Location */}
           <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-6">
@@ -96,26 +31,30 @@ const About = () => {
           {/* Narrative Paragraphs */}
           <div className="space-y-4 text-sm sm:text-base md:text-lg leading-relaxed text-gray-300 font-sans font-normal max-w-2xl mb-8">
             <SplitLineReveal delay={0.1}>
-              I am an Informatics Management student at Universitas Komputer Indonesia (UNIKOM) with a vocational background in Software Engineering from SMK Yadika Soreang and one year of internship experience as a Junior Web Developer at PT Nusantech, where I contributed to UI implementation, web components, and testing for a hotel website project.
+              I am pursuing a Diploma 3 (D3) in Informatics Management at Universitas Komputer Indonesia (UNIKOM, Oct 2024 – Sep 2027) following a vocational Software Engineering background at SMK Yadika Soreang. Previously, I completed a one-year remote internship as a Junior Web Developer at PT Nusantech (Aug 2023 – Aug 2024), contributing to a Hotel Booking &amp; Reservation System across UI/UX implementation, web components, testing, and backend/database integration.
             </SplitLineReveal>
             <SplitLineReveal delay={0.2}>
-              Today I focus on designing and building clean, responsive desktop and mobile websites for small businesses and digital products—combining solid HTML5, CSS3, Tailwind CSS, React, and Next.js fundamentals with AI-assisted workflows to move quickly while maintaining human control over typography, layout, and visual quality.
+              Currently, I work part-time as a Frontend Developer at Gerobaklink (May 2026 – Present) alongside independent small-business web projects. I focus on designing and implementing clean desktop and mobile websites using HTML5, CSS3, Tailwind CSS, React, and Next.js—combining AI-assisted workflows with hands-on control over typography, layout, and visual hierarchy, available remotely 10–20 hrs/week (UTC+7, async-ready).
             </SplitLineReveal>
           </div>
 
-          {/* Quick Highlight Items */}
-          <div className="flex flex-wrap items-center gap-6 sm:gap-8 font-mono text-xs text-gray-400 py-4 border-y border-gray-800">
-            <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-white" />
-              <span className="text-gray-200 uppercase tracking-wider font-semibold">Web Design &amp; UI/UX</span>
+          {/* 2x2 Scannable Summary Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-5 border-y border-gray-800 font-mono text-xs">
+            <div className="flex flex-col gap-1">
+              <span className="text-[10px] tracking-widest text-gray-500 uppercase">FOCUS</span>
+              <span className="text-gray-200 font-semibold">Responsive SMB &amp; Product UI</span>
             </div>
-            <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-white" />
-              <span className="text-gray-200 uppercase tracking-wider font-semibold">HTML5 / CSS3 / React</span>
+            <div className="flex flex-col gap-1">
+              <span className="text-[10px] tracking-widest text-gray-500 uppercase">EXPERIENCE</span>
+              <span className="text-gray-200 font-semibold">PT Nusantech (1 Yr) · Gerobaklink</span>
             </div>
-            <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-white" />
-              <span className="text-gray-200 uppercase tracking-wider font-semibold">AI-Assisted Workflows</span>
+            <div className="flex flex-col gap-1">
+              <span className="text-[10px] tracking-widest text-gray-500 uppercase">AVAILABILITY</span>
+              <span className="text-gray-200 font-semibold">Remote · 10–20 hrs/wk (UTC+7)</span>
+            </div>
+            <div className="flex flex-col gap-1">
+              <span className="text-[10px] tracking-widest text-gray-500 uppercase">WORKFLOW</span>
+              <span className="text-gray-200 font-semibold">Async-Ready · AI-Assisted</span>
             </div>
           </div>
         </div>
@@ -139,7 +78,7 @@ const About = () => {
             />
             <img
               src="/images/me3.webp"
-              alt="Acelino (Marchelino Kurniawan) - Web Developer"
+              alt="Acelino (Marchelino Kurniawan) - Web Designer & Frontend Developer"
               width="320"
               height="400"
               loading="lazy"
@@ -193,7 +132,7 @@ const About = () => {
                     CCNA: Introduction to Networks
                   </span>
                   <span className="text-[10px] font-mono text-gray-500">
-                    Cisco Networking Academy
+                    Cisco Networking Academy • Aug 7, 2025
                   </span>
                 </div>
                 <FiExternalLink className="w-3.5 h-3.5 text-gray-500 group-hover/item:text-white shrink-0 mt-0.5 transition-colors" />
@@ -208,10 +147,10 @@ const About = () => {
               >
                 <div className="flex flex-col">
                   <span className="text-xs font-semibold text-gray-200 group-hover/item:text-white transition-colors leading-snug">
-                    Dasar Pemrograman Web
+                    Belajar Dasar Pemrograman Web
                   </span>
                   <span className="text-[10px] font-mono text-gray-500">
-                    Dicoding Academy • HTML &amp; CSS
+                    Dicoding Indonesia • Oct 2024 • ID: N9ZOYO6W0PG5
                   </span>
                 </div>
                 <FiExternalLink className="w-3.5 h-3.5 text-gray-500 group-hover/item:text-white shrink-0 mt-0.5 transition-colors" />
@@ -226,10 +165,10 @@ const About = () => {
               >
                 <div className="flex flex-col">
                   <span className="text-xs font-semibold text-gray-200 group-hover/item:text-white transition-colors leading-snug">
-                    Dasar SQL (Structured Query)
+                    Belajar Dasar SQL
                   </span>
                   <span className="text-[10px] font-mono text-gray-500">
-                    Dicoding Academy • Database
+                    Dicoding Indonesia • Apr 2025 • ID: JMZVEW7MOPN9
                   </span>
                 </div>
                 <FiExternalLink className="w-3.5 h-3.5 text-gray-500 group-hover/item:text-white shrink-0 mt-0.5 transition-colors" />
@@ -237,7 +176,6 @@ const About = () => {
             </div>
           </div>
         </div>
-
       </div>
     </div>
   );

@@ -109,6 +109,27 @@ const Contact = () => {
                   )}
                 </p>
               </div>
+              <div className="mt-2">
+                <a
+                  href={`mailto:${email}`}
+                  className="text-xs font-mono uppercase tracking-wider text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white underline underline-offset-4 transition-colors"
+                >
+                  Send Email &#8599;
+                </a>
+              </div>
+            </div>
+
+            {/* (AVAILABILITY) Block */}
+            <div>
+              <span className="text-xs font-mono tracking-widest text-gray-400 uppercase block mb-2 sm:mb-3">
+                (AVAILABILITY)
+              </span>
+              <p className="text-sm sm:text-base font-medium font-sans text-gray-900 dark:text-white">
+                Open for Remote Part-Time (10–20 hrs/week)
+              </p>
+              <p className="text-xs font-mono text-gray-500 dark:text-gray-400 mt-1">
+                Bandung, Indonesia (UTC+7) &middot; Async-friendly
+              </p>
             </div>
 
             {/* (ELSEWHERE) Block */}
@@ -153,8 +174,8 @@ const Contact = () => {
                   name="name"
                   required
                   type="text"
-                  placeholder=""
-                  className="w-full bg-transparent border-b border-gray-300 dark:border-gray-800 text-gray-900 dark:text-white pb-2.5 sm:pb-3 pt-1 text-sm sm:text-base md:text-lg focus:outline-none focus:border-black dark:focus:border-white transition-colors duration-200 rounded-none"
+                  placeholder="Your name"
+                  className="w-full bg-transparent border-b border-gray-300 dark:border-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400/70 pb-2.5 sm:pb-3 pt-1 text-sm sm:text-base md:text-lg focus:outline-none focus:border-black dark:focus:border-white transition-colors duration-200 rounded-none"
                 />
               </div>
 
@@ -171,8 +192,8 @@ const Contact = () => {
                   name="email"
                   required
                   type="email"
-                  placeholder=""
-                  className="w-full bg-transparent border-b border-gray-300 dark:border-gray-800 text-gray-900 dark:text-white pb-2.5 sm:pb-3 pt-1 text-sm sm:text-base md:text-lg focus:outline-none focus:border-black dark:focus:border-white transition-colors duration-200 rounded-none"
+                  placeholder="you@company.com"
+                  className="w-full bg-transparent border-b border-gray-300 dark:border-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400/70 pb-2.5 sm:pb-3 pt-1 text-sm sm:text-base md:text-lg focus:outline-none focus:border-black dark:focus:border-white transition-colors duration-200 rounded-none"
                 />
               </div>
 
@@ -189,8 +210,8 @@ const Contact = () => {
                   name="message"
                   required
                   rows={4}
-                  placeholder=""
-                  className="w-full bg-transparent border-b border-gray-300 dark:border-gray-800 text-gray-900 dark:text-white pb-2.5 sm:pb-3 pt-1 text-sm sm:text-base md:text-lg focus:outline-none focus:border-black dark:focus:border-white transition-colors duration-200 resize-none rounded-none"
+                  placeholder="Share a brief about your website, role, or timeline..."
+                  className="w-full bg-transparent border-b border-gray-300 dark:border-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400/70 pb-2.5 sm:pb-3 pt-1 text-sm sm:text-base md:text-lg focus:outline-none focus:border-black dark:focus:border-white transition-colors duration-200 resize-none rounded-none"
                 />
               </div>
 

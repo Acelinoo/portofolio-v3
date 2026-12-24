@@ -5,141 +5,132 @@ import SplitLineReveal from '../animations/SplitLineReveal';
 
 const journeyData = [
   {
-    id: '2021',
-    year: '2021',
-    periodLabel: 'Foundations',
-    headline: 'Starting My Software Engineering Journey',
-    summary: 'SMK Yadika Soreang — Software Engineering / Rekayasa Perangkat Lunak',
-    items: [
-      {
-        category: 'Education',
-        role: 'Software Engineering / Rekayasa Perangkat Lunak',
-        organization: 'SMK Yadika Soreang',
-        period: '2021 – 2024',
-        link: 'https://smkyadikasoreang.sch.id/Home',
-        description:
-          'Started my formal journey in software engineering through vocational education, building foundational skills in programming and web development.',
-      },
-    ],
-  },
-  {
-    id: '2022',
-    year: '2022',
-    periodLabel: 'Independent Journey',
-    headline: 'Independent Web Development Foundations',
-    summary: 'Web Development Practice • JavaScript • React',
+    id: '2026',
+    year: '2026',
+    periodLabel: 'Present',
+    headline: 'Web Design, Frontend Delivery & Remote Work',
+    summary: 'Gerobaklink (Part-time Frontend Developer) • Independent SMB Web Projects',
     items: [
       {
         category: 'Experience',
-        role: 'Web Development Practice • JavaScript • React',
-        organization: 'Independent Web Development',
-        period: '2022',
+        role: 'Frontend Developer (Part-time)',
+        organization: 'Gerobaklink',
+        period: 'May 2026 – Present',
         description:
-          'Began developing websites independently while strengthening JavaScript, React, frontend development, and practical web development skills.',
+          'Building responsive business websites and landing pages using React, Tailwind CSS, and clean frontend practices focused on visual hierarchy and cross-device usability.',
       },
-    ],
-  },
-  {
-    id: '2023',
-    year: '2023',
-    periodLabel: 'Industry Immersion',
-    headline: 'Real-World Web Development Experience',
-    summary: 'PT Nusantech — Junior Web Developer / Internship • Frontend Development',
-    items: [
       {
         category: 'Experience',
-        role: 'Junior Web Developer / Internship • Frontend Development',
-        organization: 'PT Nusantech',
-        period: '2023 – 2024',
-        description:
-          'Completed a one-year internship contributing to a hotel industry web project—handling UI implementation, web pages and components, and testing/debugging.',
-      },
-    ],
-  },
-  {
-    id: '2024',
-    year: '2024',
-    periodLabel: 'Academic & Industry Milestones',
-    headline: 'High School Graduation & University Journey',
-    summary: 'SMK Yadika Soreang — Graduation • UNIKOM — Started Undergraduate Study',
-    items: [
-      {
-        category: 'Education',
-        role: 'Undergraduate Student — Informatics / Manajemen Informatika',
-        organization: 'Universitas Komputer Indonesia (UNIKOM)',
+        role: 'Web Designer & Frontend Developer',
+        organization: 'Independent Web Design & Frontend Projects',
         period: '2024 – Present',
-        link: 'https://unikom.ac.id/',
         description:
-          'Graduated from vocational high school and continued my education at Universitas Komputer Indonesia (UNIKOM), majoring in Informatics / Manajemen Informatika.',
-      },
-      {
-        category: 'Education',
-        role: 'Vocational High School Graduate — Software Engineering',
-        organization: 'SMK Yadika Soreang',
-        period: '2021 – 2024',
-        link: 'https://smkyadikasoreang.sch.id/Home',
-        description:
-          'Graduated from vocational high school with a strong foundation in software engineering fundamentals, database basics, and hands-on web programming.',
+          "Designing and deploying responsive desktop and mobile websites for small businesses and digital storefronts—including Skyscape Caffe, Bokis Soreang, Acelino's Store, and Shine Family Reflexology—using HTML5, CSS3, Tailwind CSS, React, Next.js, and AI-assisted workflows.",
       },
     ],
   },
   {
     id: '2025',
     year: '2025',
-    periodLabel: 'Systems & Architecture',
-    headline: 'Expanding Real-World Development Experience',
-    summary: 'Edamos Barbershop (Academic Lab Project) • Cisco Networking Academy Course',
+    periodLabel: 'Credentials & Remote Reliability',
+    headline: 'Verified Technical Certifications & Remote Support',
+    summary: 'Cisco CCNA: Introduction to Networks • Dicoding SQL • CharshafHijab (Remote)',
     items: [
       {
-        category: 'Programs & Events',
-        role: 'Web Developer (Academic Lab Project)',
-        organization: 'Edamos Barbershop',
-        period: '2025',
+        category: 'Certifications',
+        isBadge: true,
+        role: 'CCNA: Introduction to Networks',
+        organization: 'Cisco Networking Academy',
+        period: 'Aug 7, 2025',
+        link: '/sertifikat/cisco-ccna-introduction-to-networks.pdf',
+        linkLabel: 'View Certificate',
         description:
-          'Built a reservation and operations web concept for a local barbershop as an Information Systems laboratory assignment at UNIKOM.',
+          'Completed Cisco Networking Academy coursework covering networking fundamentals, IP addressing, routing principles, and network architecture.',
       },
       {
-        category: 'Programs & Events',
-        role: 'Course Participant',
-        organization: 'UNIKOM × Cisco Academy',
-        period: 'December 2025',
-        type: 'Network Configuration Course',
+        category: 'Certifications',
+        isBadge: true,
+        role: 'Belajar Dasar SQL (ID: JMZVEW7MOPN9)',
+        organization: 'Dicoding Indonesia',
+        period: 'Apr 2025 – Apr 2028',
+        link: 'https://dicoding.com/certificates/JMZVEW7MOPN9',
+        linkLabel: 'Verify Certificate',
         description:
-          'Completed coursework on computer networking fundamentals, routing protocols, and enterprise network architecture.',
+          'Verified certification in relational database fundamentals and Structured Query Language queries.',
+      },
+      {
+        category: 'Experience',
+        role: 'Remote Co-Host & Live-Selling Support (Freelance)',
+        organization: 'CharshafHijab',
+        period: 'Mar 2025 – Mar 2026',
+        description:
+          'Supported scheduled remote live-selling operations, demonstrating reliable remote availability, time management, and clear customer-facing communication.',
       },
     ],
   },
   {
-    id: '2026',
-    year: '2026',
-    periodLabel: 'Present',
-    headline: 'Frontend Engineering, Product Building & AI-Assisted Development',
-    summary: 'Web Designer & Frontend Developer • AI-Assisted Workflows & Continuous Learning',
+    id: '2024',
+    year: '2024',
+    periodLabel: 'Higher Education & Web Foundations',
+    headline: 'Diploma 3 Study & Verified Web Fundamentals',
+    summary: 'UNIKOM (Diploma 3 Informatics Management) • Dicoding Web Programming',
+    items: [
+      {
+        category: 'Education',
+        role: 'Diploma 3 (D3), Informatics Management (Manajemen Informatika)',
+        organization: 'Universitas Komputer Indonesia (UNIKOM)',
+        period: 'Oct 2024 – Sep 2027 (Expected)',
+        link: 'https://unikom.ac.id/',
+        linkLabel: 'Official Website',
+        description:
+          'Pursuing a Diploma 3 (D3) in Informatics Management while applying responsive web design, UI/UX, and frontend engineering fundamentals to live projects.',
+      },
+      {
+        category: 'Certifications',
+        isBadge: true,
+        role: 'Belajar Dasar Pemrograman Web (ID: N9ZOYO6W0PG5)',
+        organization: 'Dicoding Indonesia',
+        period: 'Oct 2024 – Oct 2027',
+        link: 'https://dicoding.com/certificates/N9ZOYO6W0PG5',
+        linkLabel: 'Verify Certificate',
+        description:
+          'Verified certification in semantic HTML5, CSS3 layout systems, and responsive web development fundamentals.',
+      },
+    ],
+  },
+  {
+    id: '2023',
+    year: '2023',
+    periodLabel: 'Industry Internship',
+    headline: 'One-Year Remote Web Development Internship',
+    summary: 'PT Nusantech — Junior Web Developer (Internship / PKL)',
     items: [
       {
         category: 'Experience',
-        role: 'Web Designer & Frontend Developer',
-        organization: 'Freelance & Independent Projects',
-        period: '2024 – Present',
+        role: 'Junior Web Developer (Internship / PKL)',
+        organization: 'PT Nusantech',
+        period: 'Aug 2023 – Aug 2024 · Remote',
         description:
-          'Designing and building responsive desktop and mobile websites for small businesses and independent projects using HTML5, CSS3, Tailwind CSS, React, Next.js, and AI-assisted workflows.',
+          'Completed a one-year remote internship contributing to a Hotel Booking & Reservation System—handling UI/UX implementation, web pages and components, functional testing/debugging, and backend/database integration.',
       },
+    ],
+  },
+  {
+    id: '2021',
+    year: '2021',
+    periodLabel: 'Foundations',
+    headline: 'Vocational Software Engineering Foundations',
+    summary: 'SMK Yadika Soreang — Rekayasa Perangkat Lunak (RPL)',
+    items: [
       {
-        category: 'Experience',
-        role: 'Frontend Collaborator',
-        organization: 'NeoNest',
-        period: '2024 – 2026',
+        category: 'Education',
+        role: 'Vocational Software Engineering (Rekayasa Perangkat Lunak)',
+        organization: 'SMK Yadika Soreang',
+        period: 'Jul 2021 – Jun 2024',
+        link: 'https://smkyadikasoreang.sch.id/Home',
+        linkLabel: 'Official Website',
         description:
-          'Collaborated on web products through frontend implementation, interface development, React/Next.js workflows, and GitHub-based team collaboration.',
-      },
-      {
-        category: 'Skills Badges',
-        isBadge: true,
-        role: '28 Google Skills Badges • AI & Gemini',
-        organization: 'Google Skills',
-        period: 'Aug – Sep 2026',
-        description:
-          'Earned 28 Google Skills badges focused on AI-assisted workflows, Gemini, prompting, automation, productivity, and practical AI applications.',
+          'Built core foundations in software engineering, HTML/CSS/JavaScript, basic SQL, and practical web programming through three years of vocational study.',
       },
     ],
   },
@@ -152,12 +143,14 @@ const categoryBadgeStyles = {
     'bg-gray-100 text-gray-900 dark:bg-gray-800 dark:text-gray-100 border border-gray-300 dark:border-gray-700 font-medium',
   'Programs & Events':
     'bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-200 border border-dashed border-gray-300 dark:border-gray-700 font-medium',
+  Certifications:
+    'bg-gray-900 text-white dark:bg-gray-100 dark:text-gray-900 border border-gray-800 dark:border-gray-200 font-semibold',
   'Skills Badges':
     'bg-gray-900 text-white dark:bg-gray-100 dark:text-gray-900 border border-gray-800 dark:border-gray-200 font-semibold',
 };
 
 const Journey = () => {
-  const [activeYear, setActiveYear] = useState('2021');
+  const [activeYear, setActiveYear] = useState('2026');
 
   const toggleYear = (year) => {
     setActiveYear((prev) => (prev === year ? null : year));
@@ -189,7 +182,7 @@ const Journey = () => {
               delay={0.15}
               className="text-xs sm:text-sm md:text-base text-gray-600 dark:text-gray-400 max-w-lg font-sans font-medium leading-relaxed"
             >
-              A chronological record of education, industry experiences, and milestone programs that shaped my engineering path.
+              A reverse-chronological record of education, remote &amp; industry experience, and verified certifications.
             </SplitLineReveal>
           </div>
         </div>
@@ -291,7 +284,7 @@ const Journey = () => {
                                     {item.isBadge && <FiAward className="w-3 h-3 shrink-0" />}
                                     <span>{item.category}</span>
                                   </span>
-                                  <span className="text-xs font-mono text-gray-500 dark:text-gray-400 font-medium">
+                                  <span className="text-xs font-mono text-gray-500 dark:text-gray-400 font-medium text-right">
                                     {item.period}
                                   </span>
                                 </div>
@@ -314,10 +307,10 @@ const Journey = () => {
                                     href={item.link}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    aria-label={`Visit official website of ${item.organization}`}
+                                    aria-label={`${item.linkLabel || 'Official Website'} for ${item.organization}`}
                                     className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-black dark:text-white hover:underline underline-offset-4"
                                   >
-                                    <span>Official Website</span>
+                                    <span>{item.linkLabel || 'Official Website'}</span>
                                     <FiArrowUpRight className="w-3.5 h-3.5" />
                                   </a>
                                 </div>

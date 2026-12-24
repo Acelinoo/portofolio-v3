@@ -9,7 +9,9 @@ import SmoothScroll from "./assets/components/scroll/SmoothScroll";
 
 const WorksPage = lazy(() => import("./assets/pages/WorksPage"));
 const ProjectDetail = lazy(() => import("./assets/pages/ProjectDetail"));
-const AdminPage = lazy(() => import("./assets/pages/AdminPage"));
+const AdminPage = import.meta.env.DEV
+  ? lazy(() => import("./assets/pages/AdminPage"))
+  : null;
 const NotFound = lazy(() => import("./assets/pages/NotFound"));
 
 const Layout = () => {
@@ -32,7 +34,7 @@ const router = createBrowserRouter([
       { path: '/', element: <Home /> },
       { path: '/works', element: <WorksPage /> },
       { path: '/works/:slug', element: <ProjectDetail /> },
-      { path: '/admin', element: <AdminPage /> },
+      ...(import.meta.env.DEV && AdminPage ? [{ path: '/admin', element: <AdminPage /> }] : []),
       { path: '*', element: <NotFound /> },
     ],
   },

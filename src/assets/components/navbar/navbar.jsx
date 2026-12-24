@@ -67,7 +67,7 @@ const Navbar = () => {
             } 
             // Sembunyi ketika scroll DOWN atau kembali ke paling atas
             else if (delta > 0 || currentScrollY <= 80) {
-              if (!showNavbarRef.current === false) {
+              if (showNavbarRef.current) {
                 showNavbarRef.current = false;
                 setShowNavbar(false);
                 setDropdownOpen(false);
