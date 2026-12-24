@@ -34,7 +34,7 @@ const About = () => {
               I am pursuing a Diploma 3 (D3) in Informatics Management at Universitas Komputer Indonesia (UNIKOM, Oct 2024 – Sep 2027) following a vocational Software Engineering background at SMK Yadika Soreang. Previously, I completed a one-year remote internship as a Junior Web Developer at PT Nusantech (Aug 2023 – Aug 2024), contributing to a Hotel Booking &amp; Reservation System across UI/UX implementation, web components, testing, and backend/database integration.
             </SplitLineReveal>
             <SplitLineReveal delay={0.2}>
-              Currently, I work part-time as a Frontend Developer at Gerobaklink (May 2026 – Present) while building responsive websites, e-commerce storefronts, and interactive web applications. I specialize in HTML5, CSS3, JavaScript, TypeScript, React, Next.js, and Tailwind CSS—backed by SQL and networking fundamentals, clean UI/UX craft, and AI-assisted workflows—and I am open to remote, part-time, full-time, or freelance web and IT opportunities.
+              Currently, I work part-time as a Frontend Developer at Gerobaklink (May 2026 – Present) while building responsive websites, e-commerce storefronts, and interactive web applications. I specialize in HTML5, CSS3, JavaScript, TypeScript, React, Next.js, and Tailwind CSS—backed by SQL and networking fundamentals, clean UI/UX craft, and AI-assisted workflows—and I am currently prioritizing remote / WFH opportunities (part-time, internship, or freelance) while completing my D3 degree.
             </SplitLineReveal>
           </div>
 
@@ -54,7 +54,7 @@ const About = () => {
             </div>
             <div className="flex flex-col gap-1">
               <span className="text-[10px] tracking-widest text-gray-500 uppercase">AVAILABILITY</span>
-              <span className="text-gray-200 font-semibold">Remote · Full/Part-Time · Freelance</span>
+              <span className="text-gray-200 font-semibold">Remote / WFH Preferred · Active D3 Student</span>
             </div>
           </div>
         </div>
@@ -116,11 +116,47 @@ const About = () => {
                   VERIFIED CERTIFICATES
                 </span>
                 <span className="font-mono text-[10px] text-gray-400 font-bold">
-                  (03)
+                  (05)
                 </span>
               </div>
 
-              {/* Certificate 1: Cisco CCNA */}
+              {/* Certificate 1: MySkill Front-End */}
+              <a
+                href="/sertifikat/myskill-frontend-development-introduction.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/item flex items-start justify-between gap-2 p-2 hover:bg-white/5 border border-transparent hover:border-gray-800 transition-all duration-200"
+              >
+                <div className="flex flex-col">
+                  <span className="text-xs font-semibold text-gray-200 group-hover/item:text-white transition-colors leading-snug">
+                    Front-End Development Introduction
+                  </span>
+                  <span className="text-[10px] font-mono text-gray-500">
+                    MySkill • Dec 24, 2026
+                  </span>
+                </div>
+                <FiExternalLink className="w-3.5 h-3.5 text-gray-500 group-hover/item:text-white shrink-0 mt-0.5 transition-colors" />
+              </a>
+
+              {/* Certificate 2: MySkill Career in Web Dev */}
+              <a
+                href="/sertifikat/myskill-career-in-website-development.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/item flex items-start justify-between gap-2 p-2 hover:bg-white/5 border border-transparent hover:border-gray-800 transition-all duration-200"
+              >
+                <div className="flex flex-col">
+                  <span className="text-xs font-semibold text-gray-200 group-hover/item:text-white transition-colors leading-snug">
+                    Career in Website Development
+                  </span>
+                  <span className="text-[10px] font-mono text-gray-500">
+                    MySkill • Dec 24, 2026
+                  </span>
+                </div>
+                <FiExternalLink className="w-3.5 h-3.5 text-gray-500 group-hover/item:text-white shrink-0 mt-0.5 transition-colors" />
+              </a>
+
+              {/* Certificate 3: Cisco CCNA */}
               <a
                 href="/sertifikat/cisco-ccna-introduction-to-networks.pdf"
                 target="_blank"

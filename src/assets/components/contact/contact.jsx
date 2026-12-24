@@ -125,10 +125,10 @@ const Contact = () => {
                 (AVAILABILITY)
               </span>
               <p className="text-sm sm:text-base font-medium font-sans text-gray-900 dark:text-white">
-                Open to Remote, Full-Time, Part-Time &amp; Freelance
+                Remote / WFH Preferred (Active D3 Student)
               </p>
               <p className="text-xs font-mono text-gray-500 dark:text-gray-400 mt-1">
-                Frontend, Web Design &amp; IT Roles &middot; Bandung (UTC+7)
+                Open to Part-Time, Internship &amp; Freelance &middot; Bandung (UTC+7)
               </p>
             </div>
 

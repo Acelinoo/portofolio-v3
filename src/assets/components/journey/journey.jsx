@@ -9,7 +9,7 @@ const journeyData = [
     year: '2026',
     periodLabel: 'Present',
     headline: 'Web Design, Frontend Delivery & Remote Work',
-    summary: 'Gerobaklink (Part-time Frontend Developer) • Independent SMB Web Projects',
+    summary: 'Gerobaklink (Part-time Frontend Developer) • Independent SMB Web Projects • MySkill Certifications',
     items: [
       {
         category: 'Experience',
@@ -26,6 +26,17 @@ const journeyData = [
         period: '2024 – Present',
         description:
           "Designing and deploying responsive desktop and mobile websites and web apps—including Skyscape Caffe, Bokis Soreang, Acelino's Store, and ISS Tracker—using HTML5, CSS3, Tailwind CSS, React, Next.js, and AI-assisted workflows.",
+      },
+      {
+        category: 'Certifications',
+        isBadge: true,
+        role: 'Front-End Development Introduction & Career in Website Development',
+        organization: 'MySkill',
+        period: 'Dec 24, 2026',
+        link: '/sertifikat/myskill-frontend-development-introduction.pdf',
+        linkLabel: 'View Certificate',
+        description:
+          'Completed Website Development Fundamental e-learning courses covering front-end development foundations and web career pathways (IDs: MS-20261224-2Qtu4y8SA1nWQGtSmrAN & MS-20261224-OmgCO75fHoH2z84pTOOG).',
       },
     ],
   },
