@@ -1,10 +1,10 @@
 export const featuredProjectSlugs = [
   'skyscapecaffe',
   'bokis-soreang',
+  'acelino-store',
   'shine-family-reflexology',
   'kopimage',
   'gerobaklink',
-  'isstracker-by-acelino',
 ];
 
 export const allProjectsData = [
@@ -163,6 +163,37 @@ export const allProjectsData = [
       'Direct WhatsApp cart payload integration for streamlined ordering',
       'Bilingual interface toggle (Bahasa Indonesia & English)',
       'High-performance mobile-first responsive architecture',
+    ],
+  },
+  {
+    id: 'project-acelinostore',
+    slug: 'acelino-store',
+    number: '06',
+    title: "Acelino's Store",
+    category: 'ECOMMERCE',
+    client: "Acelino's Store (Digital Product Storefront)",
+    role: 'Web Designer & Frontend Developer',
+    started: 'Live Storefront',
+    timeline: 'Live Storefront',
+    year: 'Live',
+    stack: ['Next.js', 'React', 'Tailwind CSS', 'Responsive UI'],
+    tech: ['Next.js', 'React', 'Tailwind CSS', 'Responsive UI'],
+    live: 'https://acelinostore.biz.id/',
+    image: '/images/acelinostore.webp',
+    description:
+      'A responsive digital product e-commerce storefront featuring structured catalog cards, live search, multi-filter controls, multi-language switching, IDR/USD currency toggle, and an order-tracking page.',
+    brief: [
+      'Digital storefronts with multi-tier product catalogs require clear visual hierarchy, effortless search and filtering, and transparent navigation so shoppers can browse options quickly on both desktop and mobile devices.',
+      "Acelino's Store presents a structured e-commerce interface featuring categorized product cards, instant keyword search, duration and popularity sorting, customer review displays, multi-language and IDR/USD currency switchers, and a dedicated self-service order-tracking page.",
+    ],
+    challenge: [
+      'Organizing dense catalog controls—including category filters, live search, duration selectors, sorting dropdowns, language/currency toggles, and review sections—into a cohesive, scannable layout that stays responsive across screen sizes.',
+    ],
+    features: [
+      'Structured digital product catalog cards with live search, category pills, duration filters, and sorting controls',
+      'Multi-language interface switcher paired with IDR / USD currency toggle',
+      'Dedicated self-service order-tracking page layout and customer review showcase',
+      'Responsive desktop and mobile navigation with clean visual hierarchy',
     ],
   },
   {

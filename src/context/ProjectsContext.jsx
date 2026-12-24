@@ -1,8 +1,8 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { allProjectsData as defaultAllProjects, featuredProjectSlugs as defaultFeaturedSlugs } from '../data/projectsData';
 
-const STORAGE_PROJECTS_KEY = 'acelino_portfolio_projects_v3';
-const STORAGE_PINNED_KEY = 'acelino_portfolio_pinned_v3';
+const STORAGE_PROJECTS_KEY = 'acelino_portfolio_projects_v4';
+const STORAGE_PINNED_KEY = 'acelino_portfolio_pinned_v4';
 
 const ProjectsContext = createContext(null);
 
@@ -10,9 +10,7 @@ export const ProjectsProvider = ({ children }) => {
   // 1. Initialize allProjects from localStorage or fallback to default
   const [allProjects, setAllProjects] = useState(() => {
     try {
-      const saved =
-        localStorage.getItem(STORAGE_PROJECTS_KEY) ||
-        localStorage.getItem('acelino_portfolio_projects_v2');
+      const saved = localStorage.getItem(STORAGE_PROJECTS_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
@@ -34,9 +32,7 @@ export const ProjectsProvider = ({ children }) => {
   // 2. Initialize pinned slugs from localStorage or fallback to default (capped at 4)
   const [pinnedSlugs, setPinnedSlugs] = useState(() => {
     try {
-      const saved =
-        localStorage.getItem(STORAGE_PINNED_KEY) ||
-        localStorage.getItem('acelino_portfolio_pinned_v2');
+      const saved = localStorage.getItem(STORAGE_PINNED_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed)) {
@@ -192,6 +188,8 @@ export const ProjectsProvider = ({ children }) => {
     setPinnedSlugs(defaultFeaturedSlugs.slice(0, 4));
     localStorage.removeItem(STORAGE_PROJECTS_KEY);
     localStorage.removeItem(STORAGE_PINNED_KEY);
+    localStorage.removeItem('acelino_portfolio_projects_v3');
+    localStorage.removeItem('acelino_portfolio_pinned_v3');
     localStorage.removeItem('acelino_portfolio_projects_v2');
     localStorage.removeItem('acelino_portfolio_pinned_v2');
   };
