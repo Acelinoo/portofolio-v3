@@ -25,7 +25,7 @@ const journeyData = [
         organization: 'Independent Web Design & Frontend Projects',
         period: '2024 – Present',
         description:
-          "Designing and deploying responsive desktop and mobile websites for small businesses and digital storefronts—including Skyscape Caffe, Bokis Soreang, Acelino's Store, and Shine Family Reflexology—using HTML5, CSS3, Tailwind CSS, React, Next.js, and AI-assisted workflows.",
+          "Designing and deploying responsive desktop and mobile websites and web apps—including Skyscape Caffe, Bokis Soreang, Acelino's Store, and ISS Tracker—using HTML5, CSS3, Tailwind CSS, React, Next.js, and AI-assisted workflows.",
       },
     ],
   },

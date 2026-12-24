@@ -1,8 +1,8 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { allProjectsData as defaultAllProjects, featuredProjectSlugs as defaultFeaturedSlugs } from '../data/projectsData';
 
-const STORAGE_PROJECTS_KEY = 'acelino_portfolio_projects_v5';
-const STORAGE_PINNED_KEY = 'acelino_portfolio_pinned_v5';
+const STORAGE_PROJECTS_KEY = 'acelino_portfolio_projects_v6';
+const STORAGE_PINNED_KEY = 'acelino_portfolio_pinned_v6';
 
 const ProjectsContext = createContext(null);
 
@@ -188,6 +188,8 @@ export const ProjectsProvider = ({ children }) => {
     setPinnedSlugs(defaultFeaturedSlugs.slice(0, 4));
     localStorage.removeItem(STORAGE_PROJECTS_KEY);
     localStorage.removeItem(STORAGE_PINNED_KEY);
+    localStorage.removeItem('acelino_portfolio_projects_v5');
+    localStorage.removeItem('acelino_portfolio_pinned_v5');
     localStorage.removeItem('acelino_portfolio_projects_v4');
     localStorage.removeItem('acelino_portfolio_pinned_v4');
     localStorage.removeItem('acelino_portfolio_projects_v3');

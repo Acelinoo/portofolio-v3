@@ -39,7 +39,7 @@ const MainContent = () => {
             className="inline-flex flex-col items-center md:items-start w-fit"
           >
             <p className="text-sm sm:text-base md:text-lg font-semibold tracking-wider text-gray-800 dark:text-gray-200">
-              WEB DESIGNER &amp; FRONTEND DEVELOPER
+              FRONTEND DEVELOPER &amp; WEB DESIGNER
             </p>
             <motion.span
               initial={{ scaleX: 0 }}
@@ -71,7 +71,7 @@ const MainContent = () => {
         />
         <img
           src="/images/me1.webp"
-          alt="Acelino (Marchelino Kurniawan) - Web Designer & Frontend Developer"
+          alt="Acelino (Marchelino Kurniawan) - Frontend Developer & Web Designer"
           width="224"
           height="288"
           fetchPriority="high"

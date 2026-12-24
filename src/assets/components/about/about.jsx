@@ -25,7 +25,7 @@ const About = () => {
             as="h2"
             className="text-2xl sm:text-3xl md:text-4xl lg:text-[38px] xl:text-[42px] font-normal leading-[1.3] md:leading-[1.25] tracking-tight text-white font-sans mb-6"
           >
-            I'm Marchelino Kurniawan (Acelino) — a Web Designer &amp; Frontend-Focused Developer based in Bandung, Indonesia.
+            I'm Marchelino Kurniawan (Acelino) — a Frontend Developer &amp; Web Designer based in Bandung, Indonesia.
           </SplitLineReveal>
 
           {/* Narrative Paragraphs */}
@@ -34,27 +34,27 @@ const About = () => {
               I am pursuing a Diploma 3 (D3) in Informatics Management at Universitas Komputer Indonesia (UNIKOM, Oct 2024 – Sep 2027) following a vocational Software Engineering background at SMK Yadika Soreang. Previously, I completed a one-year remote internship as a Junior Web Developer at PT Nusantech (Aug 2023 – Aug 2024), contributing to a Hotel Booking &amp; Reservation System across UI/UX implementation, web components, testing, and backend/database integration.
             </SplitLineReveal>
             <SplitLineReveal delay={0.2}>
-              Currently, I work part-time as a Frontend Developer at Gerobaklink (May 2026 – Present) alongside independent small-business web projects. I focus on designing and implementing clean desktop and mobile websites using HTML5, CSS3, Tailwind CSS, React, and Next.js—combining AI-assisted workflows with hands-on control over typography, layout, and visual hierarchy, available remotely 10–20 hrs/week (UTC+7, async-ready).
+              Currently, I work part-time as a Frontend Developer at Gerobaklink (May 2026 – Present) while building responsive websites, e-commerce storefronts, and interactive web applications. I specialize in HTML5, CSS3, JavaScript, TypeScript, React, Next.js, and Tailwind CSS—backed by SQL and networking fundamentals, clean UI/UX craft, and AI-assisted workflows—and I am open to remote, part-time, full-time, or freelance web and IT opportunities.
             </SplitLineReveal>
           </div>
 
           {/* 2x2 Scannable Summary Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-5 border-y border-gray-800 font-mono text-xs">
             <div className="flex flex-col gap-1">
-              <span className="text-[10px] tracking-widest text-gray-500 uppercase">FOCUS</span>
-              <span className="text-gray-200 font-semibold">Responsive SMB &amp; Product UI</span>
+              <span className="text-[10px] tracking-widest text-gray-500 uppercase">CORE ROLE</span>
+              <span className="text-gray-200 font-semibold">Frontend Dev · Web Design · UI/UX</span>
             </div>
             <div className="flex flex-col gap-1">
               <span className="text-[10px] tracking-widest text-gray-500 uppercase">EXPERIENCE</span>
               <span className="text-gray-200 font-semibold">PT Nusantech (1 Yr) · Gerobaklink</span>
             </div>
             <div className="flex flex-col gap-1">
-              <span className="text-[10px] tracking-widest text-gray-500 uppercase">AVAILABILITY</span>
-              <span className="text-gray-200 font-semibold">Remote · 10–20 hrs/wk (UTC+7)</span>
+              <span className="text-[10px] tracking-widest text-gray-500 uppercase">TECH &amp; IT</span>
+              <span className="text-gray-200 font-semibold">React · Next.js · SQL · CCNA Intro</span>
             </div>
             <div className="flex flex-col gap-1">
-              <span className="text-[10px] tracking-widest text-gray-500 uppercase">WORKFLOW</span>
-              <span className="text-gray-200 font-semibold">Async-Ready · AI-Assisted</span>
+              <span className="text-[10px] tracking-widest text-gray-500 uppercase">AVAILABILITY</span>
+              <span className="text-gray-200 font-semibold">Remote · Full/Part-Time · Freelance</span>
             </div>
           </div>
         </div>
@@ -78,7 +78,7 @@ const About = () => {
             />
             <img
               src="/images/me3.webp"
-              alt="Acelino (Marchelino Kurniawan) - Web Designer & Frontend Developer"
+              alt="Acelino (Marchelino Kurniawan) - Frontend Developer & Web Designer"
               width="320"
               height="400"
               loading="lazy"

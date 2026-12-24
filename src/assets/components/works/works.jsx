@@ -45,7 +45,7 @@ const Works = () => {
           </div>
 
           <p className="font-mono text-xs sm:text-sm text-gray-500 uppercase tracking-widest max-w-xs">
-            Showcasing {featuredProjects.length} responsive websites focused on visual hierarchy, branding, and clean frontend execution.
+            Showcasing {featuredProjects.length} live web applications and responsive websites—combining clean UI/UX design, modern frontend engineering, and cross-device performance.
           </p>
         </div>
 

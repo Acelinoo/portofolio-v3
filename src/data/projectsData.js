@@ -2,9 +2,9 @@ export const featuredProjectSlugs = [
   'skyscapecaffe',
   'bokis-soreang',
   'acelino-store',
+  'isstracker-by-acelino',
   'shine-family-reflexology',
   'kopimage',
-  'gerobaklink',
 ];
 
 export const allProjectsData = [

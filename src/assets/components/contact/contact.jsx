@@ -125,10 +125,10 @@ const Contact = () => {
                 (AVAILABILITY)
               </span>
               <p className="text-sm sm:text-base font-medium font-sans text-gray-900 dark:text-white">
-                Open for Remote Part-Time (10–20 hrs/week)
+                Open to Remote, Full-Time, Part-Time &amp; Freelance
               </p>
               <p className="text-xs font-mono text-gray-500 dark:text-gray-400 mt-1">
-                Bandung, Indonesia (UTC+7) &middot; Async-friendly
+                Frontend, Web Design &amp; IT Roles &middot; Bandung (UTC+7)
               </p>
             </div>
 

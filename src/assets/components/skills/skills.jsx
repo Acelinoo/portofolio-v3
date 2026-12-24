@@ -3,15 +3,17 @@ import React from 'react';
 const techStack = [
   'HTML5',
   'CSS3',
+  'JavaScript',
+  'TypeScript',
+  'React',
+  'Next.js',
+  'Tailwind CSS',
   'Responsive Design',
   'UI/UX Design',
   'Figma',
-  'Tailwind CSS',
-  'React',
-  'Next.js',
-  'TypeScript',
-  'JavaScript',
-  'Git',
+  'SQL',
+  'REST APIs',
+  'Git & GitHub',
   'Vercel',
 ];
 
