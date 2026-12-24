@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { FaGithub, FaInstagram, FaTiktok, FaSpotify } from 'react-icons/fa6';
+import { FaGithub, FaInstagram, FaLinkedinIn } from 'react-icons/fa6';
 
 const sidebarContainerVariants = {
   hidden: { 
@@ -71,10 +71,9 @@ const Sidebar = () => {
   }, []);
 
   const socialLinks = [
+    { href: 'https://www.linkedin.com/in/marchelino-kurniawan/', icon: FaLinkedinIn, name: 'LinkedIn', alt: 'LinkedIn Profile of Marchelino Kurniawan' },
     { href: 'https://github.com/Acelinoo', icon: FaGithub, name: 'GitHub', alt: 'GitHub Profile of Marchelino' },
     { href: 'https://www.instagram.com/acelino/', icon: FaInstagram, name: 'Instagram', alt: 'Instagram Profile of Marchelino' },
-    { href: 'https://www.tiktok.com/@acelino.k', icon: FaTiktok, name: 'TikTok', alt: 'TikTok Profile of Marchelino' },
-    { href: 'https://open.spotify.com/playlist/29cax5tGOyot4CIkeeeUNO?si=CQggO0GjQLyHoMtiisuQOA', icon: FaSpotify, name: 'Spotify', alt: 'Spotify Playlist of Marchelino' },
   ];
 
   return (

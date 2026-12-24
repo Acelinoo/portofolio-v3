@@ -103,7 +103,7 @@ const Home = () => {
       {/* Layer 1: Hero Section (gambar1) - Pinned by GSAP underneath */}
       <section
         id="home"
-        className="relative z-0 w-full h-screen min-h-screen bg-white dark:bg-black flex items-center justify-center will-change-transform"
+        className="relative z-0 w-full min-h-screen lg:h-screen bg-white dark:bg-black flex items-center justify-center will-change-transform"
       >
         <MainContent />
       </section>

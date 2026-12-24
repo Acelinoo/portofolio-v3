@@ -90,32 +90,32 @@ const About = () => {
             as="h2"
             className="text-2xl sm:text-3xl md:text-4xl lg:text-[38px] xl:text-[42px] font-normal leading-[1.3] md:leading-[1.25] tracking-tight text-white font-sans mb-6"
           >
-            I'm Marchelino Kurniawan (Acelino) — Founder &amp; Full-Stack Web Developer specialized in Frontend Development based in Bandung, Indonesia.
+            I'm Marchelino Kurniawan (Acelino) — a Web Designer &amp; Frontend-Focused Developer based in Bandung, Indonesia.
           </SplitLineReveal>
 
-          {/* Long Narrative Paragraphs */}
+          {/* Narrative Paragraphs */}
           <div className="space-y-4 text-sm sm:text-base md:text-lg leading-relaxed text-gray-300 font-sans font-normal max-w-2xl mb-8">
             <SplitLineReveal delay={0.1}>
-              Acelino (Marchelino Kurniawan) is the Founder of GerobakLink and a Full-Stack Web Developer specializing in modern web applications, interactive visual experiences (UI/UX), and high-performance frontend architectures.
+              I am an Informatics Management student at Universitas Komputer Indonesia (UNIKOM) with a vocational background in Software Engineering from SMK Yadika Soreang and one year of internship experience as a Junior Web Developer at PT Nusantech, where I contributed to UI implementation, web components, and testing for a hotel website project.
             </SplitLineReveal>
             <SplitLineReveal delay={0.2}>
-              Together with my colleague at GerobakLink, I lead the Frontend Specialization and user experience design, while independently engineering complete Full-Stack web applications—bridging robust server architectures with ultra-fast, high-converting digital products.
+              Today I focus on designing and building clean, responsive desktop and mobile websites for small businesses and digital products—combining solid HTML5, CSS3, Tailwind CSS, React, and Next.js fundamentals with AI-assisted workflows to move quickly while maintaining human control over typography, layout, and visual quality.
             </SplitLineReveal>
           </div>
 
-          {/* Quick Highlight Metrics */}
+          {/* Quick Highlight Items */}
           <div className="flex flex-wrap items-center gap-6 sm:gap-8 font-mono text-xs text-gray-400 py-4 border-y border-gray-800">
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-white" />
-              <span className="text-gray-200 uppercase tracking-wider font-semibold">Founder @ GerobakLink</span>
+              <span className="text-gray-200 uppercase tracking-wider font-semibold">Web Design &amp; UI/UX</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-white" />
-              <span className="text-gray-200 uppercase tracking-wider font-semibold">Frontend Specialist</span>
+              <span className="text-gray-200 uppercase tracking-wider font-semibold">HTML5 / CSS3 / React</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-white" />
-              <span className="text-gray-200 uppercase tracking-wider font-semibold">Full-Stack Capable</span>
+              <span className="text-gray-200 uppercase tracking-wider font-semibold">AI-Assisted Workflows</span>
             </div>
           </div>
         </div>

@@ -52,7 +52,7 @@ const journeyData = [
         organization: 'PT Nusantech',
         period: '2023 – 2024',
         description:
-          'Gained real-world web development experience through a long-term internship, working on practical web projects and strengthening frontend development skills.',
+          'Completed a one-year internship contributing to a hotel industry web project—handling UI implementation, web pages and components, and testing/debugging.',
       },
     ],
   },
@@ -88,15 +88,15 @@ const journeyData = [
     year: '2025',
     periodLabel: 'Systems & Architecture',
     headline: 'Expanding Real-World Development Experience',
-    summary: 'Edamos Barbershop — Web Developer • Cisco Networking Academy Course',
+    summary: 'Edamos Barbershop (Academic Lab Project) • Cisco Networking Academy Course',
     items: [
       {
-        category: 'Experience',
-        role: 'Web Developer',
+        category: 'Programs & Events',
+        role: 'Web Developer (Academic Lab Project)',
         organization: 'Edamos Barbershop',
         period: '2025',
         description:
-          'Expanded practical experience through client-oriented web development while also exploring foundational networking concepts.',
+          'Built a reservation and operations web concept for a local barbershop as an Information Systems laboratory assignment at UNIKOM.',
       },
       {
         category: 'Programs & Events',
@@ -114,15 +114,15 @@ const journeyData = [
     year: '2026',
     periodLabel: 'Present',
     headline: 'Frontend Engineering, Product Building & AI-Assisted Development',
-    summary: 'Frontend Specialist • Freelance & Self-Employed • AI-Assisted Development & Continuous Learning',
+    summary: 'Web Designer & Frontend Developer • AI-Assisted Workflows & Continuous Learning',
     items: [
       {
         category: 'Experience',
-        role: 'Frontend Specialist / Full-Stack Web Developer',
-        organization: 'Freelance & Self-Employed',
-        period: '2022 – Present',
+        role: 'Web Designer & Frontend Developer',
+        organization: 'Freelance & Independent Projects',
+        period: '2024 – Present',
         description:
-          'Focused on frontend engineering, UI/UX, interactive web experiences, modern web applications, and AI-assisted development while building independent products and growing a scalable web development workflow.',
+          'Designing and building responsive desktop and mobile websites for small businesses and independent projects using HTML5, CSS3, Tailwind CSS, React, Next.js, and AI-assisted workflows.',
       },
       {
         category: 'Experience',

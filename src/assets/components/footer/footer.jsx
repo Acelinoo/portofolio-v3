@@ -3,10 +3,9 @@ import { FiArrowUp } from 'react-icons/fi';
 
 const Footer = () => {
   const socialLinks = [
+    { name: 'LinkedIn', url: 'https://www.linkedin.com/in/marchelino-kurniawan/' },
     { name: 'GitHub', url: 'https://github.com/Acelinoo' },
     { name: 'Instagram', url: 'https://www.instagram.com/acelino/' },
-    { name: 'TikTok', url: 'https://www.tiktok.com/@acelino.k' },
-    { name: 'Spotify', url: 'https://open.spotify.com/playlist/29cax5tGOyot4CIkeeeUNO?si=CQggO0GjQLyHoMtiisuQOA' },
   ];
 
   const scrollToTop = () => {

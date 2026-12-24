@@ -31,7 +31,7 @@ const Works = () => {
           <div>
             <div className="flex items-center gap-3 mb-3 sm:mb-5">
               <span className="text-xs sm:text-sm font-mono tracking-widest text-gray-400 uppercase font-semibold">
-                (FEATURED WORKS — 03)
+                (SELECTED WORKS &mdash; {String(featuredProjects.length).padStart(2, '0')})
               </span>
               <span className="h-[1px] w-12 bg-gray-200 dark:bg-gray-800" />
             </div>
@@ -45,7 +45,7 @@ const Works = () => {
           </div>
 
           <p className="font-mono text-xs sm:text-sm text-gray-500 uppercase tracking-widest max-w-xs">
-            Showcasing {featuredProjects.length} flagship digital products engineered across Full-Stack &amp; Frontend specialization.
+            Showcasing {featuredProjects.length} responsive websites focused on visual hierarchy, branding, and clean frontend execution.
           </p>
         </div>
 
@@ -95,13 +95,25 @@ const Works = () => {
                     </a>
                   </div>
 
-                  {/* Action Button */}
-                  <div className="flex items-center gap-2">
+                  {/* Action Buttons */}
+                  <div className="flex items-center gap-2 shrink-0 mt-1">
+                    {project.live && (
+                      <a
+                        href={project.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Open live website for ${project.title}`}
+                        className="px-2.5 h-9 sm:h-11 border border-gray-300 dark:border-gray-800 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all font-mono text-[10px] uppercase tracking-wider font-semibold cursor-pointer whitespace-nowrap"
+                        title="Open Live Website"
+                      >
+                        Live &#8599;
+                      </a>
+                    )}
                     <a
                       href={`/works/${project.slug}`}
                       onClick={(e) => handleProjectClick(e, project.slug)}
                       aria-label={`Read case study for ${project.title}`}
-                      className="w-9 h-9 sm:w-11 sm:h-11 border border-gray-300 dark:border-gray-800 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all shrink-0 mt-1 font-mono text-xs cursor-pointer"
+                      className="w-9 h-9 sm:w-11 sm:h-11 border border-gray-300 dark:border-gray-800 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all shrink-0 font-mono text-xs cursor-pointer"
                       title="View Case Study"
                     >
                       <FiArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -145,7 +157,7 @@ const Works = () => {
             onClick={handleViewAllClick}
             className="group relative inline-flex items-center gap-3 px-8 sm:px-10 py-4 sm:py-4.5 bg-black dark:bg-white text-white dark:text-black hover:bg-gray-800 dark:hover:bg-gray-200 transition-all duration-300 font-mono text-xs sm:text-sm uppercase tracking-widest font-semibold shrink-0 cursor-pointer shadow-md hover:shadow-xl"
           >
-            <span>Lihat Semua Proyek ({projects.length})</span>
+            <span>View All Projects ({projects.length})</span>
             <FiArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
           </a>
         </div>

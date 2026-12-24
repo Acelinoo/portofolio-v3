@@ -7,6 +7,7 @@ const Contact = () => {
   const [copied, setCopied] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
   const email = "marchelinokurniawan321@gmail.com";
 
   const handleCopy = () => {
@@ -18,6 +19,8 @@ const Contact = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setErrorMessage('');
+    setIsSuccess(false);
 
     const form = e.target;
     const data = new FormData(form);
@@ -36,22 +39,20 @@ const Contact = () => {
         form.reset();
         setTimeout(() => setIsSuccess(false), 3500);
       } else {
-        setIsSuccess(true);
-        form.reset();
-        setTimeout(() => setIsSuccess(false), 3500);
+        setErrorMessage(`Unable to send right now. Please email ${email} directly.`);
       }
     } catch (error) {
       console.error(error);
+      setErrorMessage(`Network error. Please email ${email} directly.`);
     } finally {
       setIsSubmitting(false);
     }
   };
 
   const socialLinks = [
+    { name: 'LinkedIn', url: 'https://www.linkedin.com/in/marchelino-kurniawan/' },
     { name: 'GitHub', url: 'https://github.com/Acelinoo' },
     { name: 'Instagram', url: 'https://www.instagram.com/acelino/' },
-    { name: 'TikTok', url: 'https://www.tiktok.com/@acelino.k' },
-    { name: 'Spotify', url: 'https://open.spotify.com/playlist/29cax5tGOyot4CIkeeeUNO?si=CQggO0GjQLyHoMtiisuQOA' },
   ];
 
   return (
@@ -229,6 +230,11 @@ const Contact = () => {
                     )}
                   </AnimatePresence>
                 </button>
+                {errorMessage && (
+                  <p className="mt-3 text-xs sm:text-sm font-mono text-red-600 dark:text-red-400" role="alert">
+                    {errorMessage}
+                  </p>
+                )}
               </div>
 
             </form>
