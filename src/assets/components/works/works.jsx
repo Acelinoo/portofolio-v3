@@ -15,6 +15,7 @@ import { useProjects } from '../../../context/ProjectsContext';
 import { certificatesData } from '../../../data/certificatesData';
 import { useTransitionNavigate } from '../animations/TransitionContext';
 import SplitLineReveal from '../animations/SplitLineReveal';
+import ProjectMediaPreview from './ProjectMediaPreview';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -174,16 +175,12 @@ const Works = () => {
                       aria-label={`View case study for ${project.title}`}
                       className="relative w-full aspect-[1024/520] overflow-hidden border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-black block mb-4 sm:mb-5 cursor-pointer"
                     >
-                      <img
-                        src={project.image}
+                      <ProjectMediaPreview
+                        image={project.image}
+                        previewVideo={project.previewVideo}
                         alt={`Screenshot of ${project.title}`}
-                        width="1024"
-                        height="520"
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-500 will-change-transform"
+                        mode="hover"
                       />
-                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300" />
                     </a>
 
                     {/* Project Metadata & Title */}

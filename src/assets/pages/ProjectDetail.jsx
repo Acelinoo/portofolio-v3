@@ -6,6 +6,7 @@ import { useTheme } from '../components/theme/ThemeContext';
 import { useTransitionNavigate } from '../components/animations/TransitionContext';
 import SplitLineReveal from '../components/animations/SplitLineReveal';
 import Footer from '../components/footer/footer';
+import ProjectMediaPreview from '../components/works/ProjectMediaPreview';
 
 const ProjectDetail = () => {
   const { slug } = useParams();
@@ -194,14 +195,13 @@ const ProjectDetail = () => {
 
         {/* Full-Width Preview Showcase Mockup */}
         <div className="w-full aspect-[1024/520] border border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-neutral-950 overflow-hidden mb-16 sm:mb-24 shadow-sm">
-          <img
-            src={project.image}
+          <ProjectMediaPreview
+            key={project.slug}
+            image={project.image}
+            previewVideo={project.previewVideo}
             alt={`${project.title} Interface Showcase`}
-            width="1024"
-            height="520"
-            loading="eager"
-            decoding="async"
-            className="w-full h-full object-contain"
+            mode="autoplay"
+            priority
           />
         </div>
 

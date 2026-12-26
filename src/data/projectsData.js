@@ -23,6 +23,7 @@ export const allProjectsData = [
     tech: ['Three.js', 'WebGL', 'JavaScript (ES6+)', 'Tailwind CSS', 'NASA 4K Textures', 'REST API'],
     live: 'https://isstracker-by-acelino.vercel.app',
     image: '/images/isstracker.webp',
+    previewVideo: '/videos/isstracker-by-acelino.webm',
     description:
       'A photorealistic 3D Earth visualization and real-time International Space Station (ISS) satellite telemetry tracking engine with live orbital physics and glassmorphism HUD.',
     brief: [
@@ -56,6 +57,7 @@ export const allProjectsData = [
     tech: ['React', 'Tailwind CSS', 'JavaScript', 'Framer Motion'],
     live: 'https://gerobaklink.vercel.app',
     image: '/images/gerobaklink.webp',
+    previewVideo: '/videos/gerobaklink.webm',
     description:
       'A web design & development studio platform providing digital website solutions for company profiles, online stores, digital invitations, and personal portfolios.',
     brief: [
@@ -87,6 +89,7 @@ export const allProjectsData = [
     tech: ['Next.js', 'Tailwind CSS', 'TypeScript', 'GSAP', 'Lenis', 'Lucide Icons'],
     live: 'https://skyscapecaffe.vercel.app',
     image: '/images/skyscapecaffe.webp',
+    previewVideo: '/videos/skyscapecaffe.webm',
     description:
       'A panoramic cafe, eatery & restaurant landing page in Punclut Bandung at 1,240 MDPL, featuring 360° city lights showcase, digital menu catalog, and VIP glasshouse reservation.',
     brief: [
@@ -118,6 +121,7 @@ export const allProjectsData = [
     tech: ['Next.js', 'Tailwind CSS', 'TypeScript', 'Lucide Icons'],
     live: 'https://shine-family-reflexology.vercel.app',
     image: '/images/shine-family-reflexology.webp',
+    previewVideo: '/videos/shine-family-reflexology.webm',
     description:
       'A serene luxury wellness landing page for a family massage & reflexology center in Soreang Bandung, featuring therapy service packages, promotional pricing, and Home Service booking.',
     brief: [
@@ -149,6 +153,7 @@ export const allProjectsData = [
     tech: ['Next.js', 'Tailwind CSS', 'TypeScript', 'Three.js', 'GSAP', 'Prisma', 'Lucide Icons'],
     live: 'https://bokis-soreang.vercel.app',
     image: '/images/bokis-soreang.webp',
+    previewVideo: '/videos/bokis-soreang.webm',
     description:
       'A vibrant F&B digital platform for a premium bakery in Soreang, Bandung, featuring interactive product showcases, dynamic categories, and WhatsApp-integrated ordering.',
     brief: [
@@ -180,6 +185,7 @@ export const allProjectsData = [
     tech: ['Next.js', 'React', 'Tailwind CSS', 'Responsive UI'],
     live: 'https://acelinostore.biz.id/',
     image: '/images/acelinostore.webp',
+    previewVideo: '/videos/acelino-store.webm',
     description:
       'A responsive digital product e-commerce storefront featuring structured catalog cards, live search, multi-filter controls, multi-language switching, IDR/USD currency toggle, and an order-tracking page.',
     brief: [
@@ -211,6 +217,7 @@ export const allProjectsData = [
     tech: ['Next.js', 'Tailwind CSS', 'TypeScript', 'Lucide Icons'],
     live: 'https://ciyengmamim.vercel.app',
     image: '/images/ciyengmamim.webp',
+    previewVideo: '/videos/ciyengmamim.webm',
     description:
       'A modern street food eCommerce platform for restaurant-style crispy cireng with signature Creamy Ranch Sauce, featuring interactive package customizer, live cart, and WhatsApp checkout.',
     brief: [
@@ -242,6 +249,7 @@ export const allProjectsData = [
     tech: ['React', 'Tailwind CSS', 'JavaScript', 'Lucide Icons'],
     live: 'https://dapurnyaviaaa.vercel.app',
     image: '/images/dapurnyaviaaa.webp',
+    previewVideo: '/videos/dapurnyaviaaa.webm',
     description:
       'An appetizing culinary showcase for Gen Z favorite homemade snacks in Soreang Bandung, featuring signature crispy udang keju, basreng chili oil, and direct WhatsApp ordering.',
     brief: [
@@ -273,6 +281,7 @@ export const allProjectsData = [
     tech: ['Next.js', 'Tailwind CSS', 'TypeScript', 'Framer Motion', 'Lucide Icons'],
     live: 'https://kopimage.vercel.app',
     image: '/images/kopimage.webp',
+    previewVideo: '/videos/kopimage.webm',
     description:
       'A warm industrial-concept coffee space & roastery landing page for 2 official branches in Soreang & Margahayu, featuring table QR ordering and live event discovery.',
     brief: [
@@ -304,6 +313,7 @@ export const allProjectsData = [
     tech: ['Next.js', 'Tailwind CSS', 'TypeScript', 'Prisma', 'PostgreSQL', 'WhatsApp API'],
     live: 'https://saudarajayamotor.vercel.app',
     image: '/images/saudarajayamotor.webp',
+    previewVideo: '/videos/saudarajayamotor.webm',
     description:
       'A high-contrast automotive dealership platform & inventory management system featuring WhatsApp-first inquiry routing, vehicle catalog filters, and test drive booking.',
     brief: [
@@ -335,6 +345,7 @@ export const allProjectsData = [
     tech: ['Next.js', 'Tailwind CSS', 'TypeScript', 'WhatsApp API'],
     live: 'https://laukatme.vercel.app',
     image: '/images/laukatme.webp',
+    previewVideo: '/videos/lauk-at-me.webm',
     description:
       'An online raw and fresh seafood e-commerce platform featuring custom cut specifications, Pre-Order system, and WhatsApp ordering integration.',
     brief: [
@@ -366,6 +377,7 @@ export const allProjectsData = [
     tech: ['Next.js 15', 'React', 'Tailwind CSS', 'TypeScript', 'Prisma', 'PostgreSQL'],
     live: 'https://belajarinaja.vercel.app',
     image: '/images/belajarinaja.webp',
+    previewVideo: '/videos/belajarinaja.webm',
     description:
       'A structured 20-stage web development curriculum platform for beginners, featuring interactive browser coding sandboxes, real-time evaluations, and roadmap progression.',
     brief: [

@@ -14,13 +14,22 @@ export const ProjectsProvider = ({ children }) => {
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
+          const defaultBySlug = new Map(defaultAllProjects.map((p) => [p.slug, p]));
+          const hydrated = parsed.map((p) => {
+            const def = defaultBySlug.get(p.slug);
+            if (!def) return p;
+            return {
+              ...p,
+              previewVideo: p.previewVideo ?? def.previewVideo,
+            };
+          });
           // Merge any projects from defaultAllProjects that are not present in parsed
-          const savedSlugs = new Set(parsed.map((p) => p.slug));
+          const savedSlugs = new Set(hydrated.map((p) => p.slug));
           const missingDefaults = defaultAllProjects.filter((p) => !savedSlugs.has(p.slug));
           if (missingDefaults.length > 0) {
-            return [...missingDefaults, ...parsed];
+            return [...missingDefaults, ...hydrated];
           }
-          return parsed;
+          return hydrated;
         }
       }
     } catch (e) {
