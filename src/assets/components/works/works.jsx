@@ -288,44 +288,29 @@ const Works = () => {
                     transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                     className="group flex flex-col justify-between"
                   >
-                    {/* Certificate Visual Frame */}
+                    {/* Certificate Image Preview */}
                     <button
                       type="button"
                       onClick={() => setSelectedCert(cert)}
                       aria-label={`Preview certificate ${cert.title}`}
-                      className="relative w-full aspect-[1024/520] overflow-hidden border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 p-6 sm:p-8 flex flex-col justify-between text-left mb-4 sm:mb-5 cursor-pointer transition-colors duration-300 hover:border-gray-400 dark:hover:border-gray-600"
+                      className="relative w-full aspect-[1024/520] overflow-hidden border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-black block mb-4 sm:mb-5 cursor-pointer group"
                     >
-                      {/* Top Row: Number & Verified Badge */}
-                      <div className="flex items-center justify-between w-full">
-                        <span className="font-mono text-[10px] sm:text-xs uppercase tracking-widest text-gray-400 font-semibold">
-                          (CERT &mdash; {cert.number})
-                        </span>
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-white dark:bg-black border border-gray-200 dark:border-gray-800 font-mono text-[10px] uppercase tracking-wider text-gray-700 dark:text-gray-300">
-                          <FiShield className="w-3 h-3" />
-                          Verified
-                        </span>
-                      </div>
-
-                      {/* Center: Issuer & Title */}
-                      <div className="my-auto py-2">
-                        <span className="font-mono text-[10px] sm:text-xs uppercase tracking-widest text-gray-500 dark:text-gray-400 block mb-1.5">
-                          {cert.issuer}
-                        </span>
-                        <h3 className="text-lg sm:text-2xl font-bold font-sans tracking-tight text-gray-900 dark:text-white leading-snug group-hover:opacity-75 transition-opacity">
-                          {cert.title}
-                        </h3>
-                      </div>
-
-                      {/* Bottom Row: Date & Preview Prompt */}
-                      <div className="flex items-center justify-between w-full pt-3 border-t border-gray-200/80 dark:border-gray-800/80">
-                        <span className="font-mono text-[10px] sm:text-xs text-gray-500 dark:text-gray-400">
-                          Issued {cert.date}
-                        </span>
-                        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-xs uppercase tracking-wider font-semibold text-gray-900 dark:text-white group-hover:translate-x-0.5 transition-transform">
-                          <FiFileText className="w-3.5 h-3.5" />
-                          Preview PDF
-                        </span>
-                      </div>
+                      <img
+                        src={cert.image}
+                        alt={`Certificate: ${cert.title} (${cert.issuer})`}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-500 will-change-transform"
+                      />
+                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300" />
+                      <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 bg-white/95 dark:bg-black/90 border border-gray-200 dark:border-gray-800 font-mono text-[10px] uppercase tracking-wider text-gray-800 dark:text-gray-200 shadow-sm">
+                        <FiShield className="w-3 h-3" />
+                        Verified
+                      </span>
+                      <span className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 inline-flex items-center gap-1.5 px-3 py-1.5 bg-black text-white dark:bg-white dark:text-black font-mono text-[10px] uppercase tracking-wider font-semibold shadow-md">
+                        <FiFileText className="w-3 h-3" />
+                        Preview PDF
+                      </span>
                     </button>
 
                     {/* Certificate Metadata & Actions */}

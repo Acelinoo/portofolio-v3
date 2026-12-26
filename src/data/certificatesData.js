@@ -7,6 +7,7 @@ export const certificatesData = [
     category: 'FRONTEND',
     date: 'Dec 24, 2026',
     credentialId: 'MS-20261224-2Qtu4y8SA1nWQGtSmrAN',
+    image: '/images/sertifikat/myskill-frontend-development-introduction.webp',
     pdf: '/sertifikat/myskill-frontend-development-introduction.pdf',
     description:
       'Completed Website Development Fundamental e-learning coursework covering front-end architecture, modern UI workflows, and core web engineering principles.',
@@ -20,6 +21,7 @@ export const certificatesData = [
     category: 'WEB DEVELOPMENT',
     date: 'Dec 24, 2026',
     credentialId: 'MS-20261224-OmgCO75fHoH2z84pTOOG',
+    image: '/images/sertifikat/myskill-career-in-website-development.webp',
     pdf: '/sertifikat/myskill-career-in-website-development.pdf',
     description:
       'Completed Website Development Fundamental e-learning coursework covering web development career pathways, industry workflows, and production best practices.',
@@ -33,6 +35,7 @@ export const certificatesData = [
     category: 'NETWORKING',
     date: 'Aug 7, 2025',
     credentialId: null,
+    image: '/images/sertifikat/cisco-ccna-introduction-to-networks.webp',
     pdf: '/sertifikat/cisco-ccna-introduction-to-networks.pdf',
     description:
       'Completed Cisco Networking Academy coursework covering networking fundamentals, IP addressing, routing principles, and network architecture.',
@@ -46,6 +49,7 @@ export const certificatesData = [
     category: 'DATABASE',
     date: 'Apr 2025 – Apr 2028',
     credentialId: 'JMZVEW7MOPN9',
+    image: '/images/sertifikat/dicoding-sql-dasar.webp',
     pdf: '/sertifikat/dicoding-sql-dasar.pdf',
     verifyUrl: 'https://dicoding.com/certificates/JMZVEW7MOPN9',
     description:
@@ -60,6 +64,7 @@ export const certificatesData = [
     category: 'WEB FUNDAMENTALS',
     date: 'Oct 2024 – Oct 2027',
     credentialId: 'N9ZOYO6W0PG5',
+    image: '/images/sertifikat/dicoding-pemrograman-web-dasar.webp',
     pdf: '/sertifikat/dicoding-pemrograman-web-dasar.pdf',
     verifyUrl: 'https://dicoding.com/certificates/N9ZOYO6W0PG5',
     description:
