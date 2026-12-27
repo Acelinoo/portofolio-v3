@@ -1,7 +1,35 @@
 export const certificatesData = [
   {
-    id: 'cert-myskill-frontend',
+    id: 'cert-myskill-api',
     number: '01',
+    title: 'API Introduction',
+    issuer: 'MySkill',
+    category: 'API & INTEGRATION',
+    date: 'Dec 27, 2026',
+    credentialId: 'MS-20261227-1fjs5EjnwpmxTxoaYjfS',
+    image: '/images/sertifikat/myskill-api-introduction.webp',
+    pdf: '/sertifikat/myskill-api-introduction.pdf',
+    description:
+      'Completed Website Development Fundamental e-learning coursework covering API concepts, HTTP request-response lifecycles, and modern web service integration.',
+    skills: ['REST API', 'HTTP Methods', 'JSON', 'Web Integration'],
+  },
+  {
+    id: 'cert-myskill-responsive',
+    number: '02',
+    title: 'Responsive Website Design',
+    issuer: 'MySkill',
+    category: 'UI & RESPONSIVE',
+    date: 'Dec 27, 2026',
+    credentialId: 'MS-20261227-hd5PSjA1cmJ5cv3lRToI',
+    image: '/images/sertifikat/myskill-responsive-website-design.webp',
+    pdf: '/sertifikat/myskill-responsive-website-design.pdf',
+    description:
+      'Completed Website Development Fundamental e-learning coursework covering fluid grids, flexible media, breakpoints, and mobile-first responsive web layouts.',
+    skills: ['Responsive Design', 'Media Queries', 'Mobile-First', 'CSS Layout'],
+  },
+  {
+    id: 'cert-myskill-frontend',
+    number: '03',
     title: 'Front-End Development Introduction',
     issuer: 'MySkill',
     category: 'FRONTEND',
@@ -15,7 +43,7 @@ export const certificatesData = [
   },
   {
     id: 'cert-myskill-career',
-    number: '02',
+    number: '04',
     title: 'Career in Website Development',
     issuer: 'MySkill',
     category: 'WEB DEVELOPMENT',
@@ -29,7 +57,7 @@ export const certificatesData = [
   },
   {
     id: 'cert-cisco-ccna',
-    number: '03',
+    number: '05',
     title: 'CCNA: Introduction to Networks',
     issuer: 'Cisco Networking Academy',
     category: 'NETWORKING',
@@ -43,7 +71,7 @@ export const certificatesData = [
   },
   {
     id: 'cert-dicoding-sql',
-    number: '04',
+    number: '06',
     title: 'Belajar Dasar SQL',
     issuer: 'Dicoding Indonesia',
     category: 'DATABASE',
@@ -58,7 +86,7 @@ export const certificatesData = [
   },
   {
     id: 'cert-dicoding-web',
-    number: '05',
+    number: '07',
     title: 'Belajar Dasar Pemrograman Web',
     issuer: 'Dicoding Indonesia',
     category: 'WEB FUNDAMENTALS',

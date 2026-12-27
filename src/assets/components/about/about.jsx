@@ -1,5 +1,5 @@
 import React from 'react';
-import { FiFileText, FiAward, FiExternalLink } from 'react-icons/fi';
+import { FiFileText } from 'react-icons/fi';
 import SplitLineReveal from '../animations/SplitLineReveal';
 
 const About = () => {
@@ -107,109 +107,6 @@ const About = () => {
                 PDF
               </span>
             </a>
-
-            {/* Verified Certifications Section */}
-            <div className="border border-gray-800 bg-gray-950/80 p-3.5 flex flex-col gap-2.5">
-              <div className="flex items-center justify-between pb-2 border-b border-gray-800">
-                <span className="font-mono text-[10px] uppercase tracking-widest text-gray-400 font-semibold flex items-center gap-1.5">
-                  <FiAward className="w-3.5 h-3.5 text-gray-300" />
-                  VERIFIED CERTIFICATES
-                </span>
-                <span className="font-mono text-[10px] text-gray-400 font-bold">
-                  (05)
-                </span>
-              </div>
-
-              {/* Certificate 1: MySkill Front-End */}
-              <a
-                href="/sertifikat/myskill-frontend-development-introduction.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group/item flex items-start justify-between gap-2 p-2 hover:bg-white/5 border border-transparent hover:border-gray-800 transition-all duration-200"
-              >
-                <div className="flex flex-col">
-                  <span className="text-xs font-semibold text-gray-200 group-hover/item:text-white transition-colors leading-snug">
-                    Front-End Development Introduction
-                  </span>
-                  <span className="text-[10px] font-mono text-gray-500">
-                    MySkill • Dec 24, 2026
-                  </span>
-                </div>
-                <FiExternalLink className="w-3.5 h-3.5 text-gray-500 group-hover/item:text-white shrink-0 mt-0.5 transition-colors" />
-              </a>
-
-              {/* Certificate 2: MySkill Career in Web Dev */}
-              <a
-                href="/sertifikat/myskill-career-in-website-development.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group/item flex items-start justify-between gap-2 p-2 hover:bg-white/5 border border-transparent hover:border-gray-800 transition-all duration-200"
-              >
-                <div className="flex flex-col">
-                  <span className="text-xs font-semibold text-gray-200 group-hover/item:text-white transition-colors leading-snug">
-                    Career in Website Development
-                  </span>
-                  <span className="text-[10px] font-mono text-gray-500">
-                    MySkill • Dec 24, 2026
-                  </span>
-                </div>
-                <FiExternalLink className="w-3.5 h-3.5 text-gray-500 group-hover/item:text-white shrink-0 mt-0.5 transition-colors" />
-              </a>
-
-              {/* Certificate 3: Cisco CCNA */}
-              <a
-                href="/sertifikat/cisco-ccna-introduction-to-networks.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group/item flex items-start justify-between gap-2 p-2 hover:bg-white/5 border border-transparent hover:border-gray-800 transition-all duration-200"
-              >
-                <div className="flex flex-col">
-                  <span className="text-xs font-semibold text-gray-200 group-hover/item:text-white transition-colors leading-snug">
-                    CCNA: Introduction to Networks
-                  </span>
-                  <span className="text-[10px] font-mono text-gray-500">
-                    Cisco Networking Academy • Aug 7, 2025
-                  </span>
-                </div>
-                <FiExternalLink className="w-3.5 h-3.5 text-gray-500 group-hover/item:text-white shrink-0 mt-0.5 transition-colors" />
-              </a>
-
-              {/* Certificate 2: Dicoding Web Dasar */}
-              <a
-                href="/sertifikat/dicoding-pemrograman-web-dasar.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group/item flex items-start justify-between gap-2 p-2 hover:bg-white/5 border border-transparent hover:border-gray-800 transition-all duration-200"
-              >
-                <div className="flex flex-col">
-                  <span className="text-xs font-semibold text-gray-200 group-hover/item:text-white transition-colors leading-snug">
-                    Belajar Dasar Pemrograman Web
-                  </span>
-                  <span className="text-[10px] font-mono text-gray-500">
-                    Dicoding Indonesia • Oct 2024 • ID: N9ZOYO6W0PG5
-                  </span>
-                </div>
-                <FiExternalLink className="w-3.5 h-3.5 text-gray-500 group-hover/item:text-white shrink-0 mt-0.5 transition-colors" />
-              </a>
-
-              {/* Certificate 3: Dicoding SQL Dasar */}
-              <a
-                href="/sertifikat/dicoding-sql-dasar.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group/item flex items-start justify-between gap-2 p-2 hover:bg-white/5 border border-transparent hover:border-gray-800 transition-all duration-200"
-              >
-                <div className="flex flex-col">
-                  <span className="text-xs font-semibold text-gray-200 group-hover/item:text-white transition-colors leading-snug">
-                    Belajar Dasar SQL
-                  </span>
-                  <span className="text-[10px] font-mono text-gray-500">
-                    Dicoding Indonesia • Apr 2025 • ID: JMZVEW7MOPN9
-                  </span>
-                </div>
-                <FiExternalLink className="w-3.5 h-3.5 text-gray-500 group-hover/item:text-white shrink-0 mt-0.5 transition-colors" />
-              </a>
-            </div>
           </div>
         </div>
       </div>
