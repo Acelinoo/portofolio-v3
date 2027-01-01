@@ -12,7 +12,9 @@ import {
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useProjects } from '../../../context/ProjectsContext';
+import { useLanguage } from '../../../context/LanguageContext';
 import { certificatesData } from '../../../data/certificatesData';
+import { projectDescriptionsId, certificateDescriptionsId } from '../../../data/translations';
 import { useTransitionNavigate } from '../animations/TransitionContext';
 import SplitLineReveal from '../animations/SplitLineReveal';
 import ProjectMediaPreview from './ProjectMediaPreview';
@@ -20,8 +22,8 @@ import ProjectMediaPreview from './ProjectMediaPreview';
 gsap.registerPlugin(ScrollTrigger);
 
 const WORKS_TABS = [
-  { id: 'projects', label: 'Projects', icon: FiLayers },
-  { id: 'certificates', label: 'Certificates', icon: FiAward },
+  { id: 'projects', labelKey: 'works.tabProjects', icon: FiLayers },
+  { id: 'certificates', labelKey: 'works.tabCertificates', icon: FiAward },
 ];
 
 const Works = () => {
@@ -29,6 +31,7 @@ const Works = () => {
   const [selectedCert, setSelectedCert] = useState(null);
   const navigateWithTransition = useTransitionNavigate();
   const { projects, featuredProjects } = useProjects();
+  const { lang, t } = useLanguage();
 
   // Refresh GSAP ScrollTrigger when switching tabs so downstream triggers stay aligned
   useEffect(() => {
@@ -72,7 +75,7 @@ const Works = () => {
           <div>
             <div className="flex items-center gap-3 mb-3 sm:mb-5">
               <span className="text-xs sm:text-sm font-mono tracking-widest text-gray-400 uppercase font-semibold">
-                (WORKS / {activeTab === 'projects' ? 'PROJECTS' : 'CERTIFICATES'} &mdash;{' '}
+                ({activeTab === 'projects' ? t('works.tagProjects') : t('works.tagCertificates')} &mdash;{' '}
                 {String(activeCount).padStart(2, '0')})
               </span>
               <span className="h-[1px] w-12 bg-gray-200 dark:bg-gray-800" />
@@ -82,14 +85,14 @@ const Works = () => {
               as="h2"
               className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-normal font-sans tracking-tight text-gray-900 dark:text-white leading-[1.05]"
             >
-              Selected works.
+              {t('works.title')}
             </SplitLineReveal>
           </div>
 
           <p className="font-mono text-xs sm:text-sm text-gray-500 uppercase tracking-widest max-w-xs">
             {activeTab === 'projects'
-              ? `Showcasing ${featuredProjects.length} live web applications and responsive websites—combining clean UI/UX design, modern frontend engineering, and cross-device performance.`
-              : `Verified ${certificatesData.length} technical certifications across frontend engineering, web fundamentals, SQL databases, and networking.`}
+              ? t('works.descProjects')(featuredProjects.length)
+              : t('works.descCertificates')(certificatesData.length)}
           </p>
         </div>
 
@@ -126,7 +129,7 @@ const Works = () => {
                     />
                   )}
                   <Icon className="relative z-10 w-4 h-4 shrink-0" />
-                  <span className="relative z-10">{tab.label}</span>
+                  <span className="relative z-10">{t(tab.labelKey)}</span>
                   <span
                     className={`relative z-10 text-[10px] px-1.5 py-0.5 font-mono ${
                       isActive
@@ -142,7 +145,7 @@ const Works = () => {
           </div>
 
           <span className="font-mono text-[11px] text-gray-400 uppercase tracking-widest hidden sm:inline-block">
-            Select category to explore
+            {t('works.selectHint')}
           </span>
         </div>
 
@@ -208,9 +211,9 @@ const Works = () => {
                               rel="noopener noreferrer"
                               aria-label={`Open live website for ${project.title}`}
                               className="px-2.5 h-9 sm:h-11 border border-gray-300 dark:border-gray-800 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all font-mono text-[10px] uppercase tracking-wider font-semibold cursor-pointer whitespace-nowrap"
-                              title="Open Live Website"
+                              title={t('works.openLiveTitle')}
                             >
-                              Live &#8599;
+                              {t('works.liveLabel')}
                             </a>
                           )}
                           <a
@@ -218,7 +221,7 @@ const Works = () => {
                             onClick={(e) => handleProjectClick(e, project.slug)}
                             aria-label={`Read case study for ${project.title}`}
                             className="w-9 h-9 sm:w-11 sm:h-11 border border-gray-300 dark:border-gray-800 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all shrink-0 font-mono text-xs cursor-pointer"
-                            title="View Case Study"
+                            title={t('works.viewCaseStudyTitle')}
                           >
                             <FiArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5" />
                           </a>
@@ -226,7 +229,7 @@ const Works = () => {
                       </div>
 
                       <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 line-clamp-2 leading-relaxed mb-3 sm:mb-4">
-                        {project.description}
+                        {lang === 'id' ? projectDescriptionsId[project.slug] || project.description : project.description}
                       </p>
 
                       {/* Tech Tags */}
@@ -249,10 +252,10 @@ const Works = () => {
               <div className="mt-14 sm:mt-20 md:mt-24 pt-10 border-t border-gray-100 dark:border-gray-900 flex flex-col sm:flex-row items-center justify-between gap-6">
                 <div>
                   <span className="font-mono text-xs text-gray-400 uppercase tracking-widest block mb-1">
-                    PORTFOLIO ARCHIVE
+                    {t('works.archiveTag')}
                   </span>
                   <p className="text-sm sm:text-base font-sans text-gray-700 dark:text-gray-300">
-                    Explore the complete collection of {projects.length} web applications &amp; websites.
+                    {t('works.archiveDesc')(projects.length)}
                   </p>
                 </div>
 
@@ -261,7 +264,7 @@ const Works = () => {
                   onClick={handleViewAllClick}
                   className="group relative inline-flex items-center gap-3 px-8 sm:px-10 py-4 sm:py-4.5 bg-black dark:bg-white text-white dark:text-black hover:bg-gray-800 dark:hover:bg-gray-200 transition-all duration-300 font-mono text-xs sm:text-sm uppercase tracking-widest font-semibold shrink-0 cursor-pointer shadow-md hover:shadow-xl"
                 >
-                  <span>View All Projects ({projects.length})</span>
+                  <span>{t('works.viewAllBtn')} ({projects.length})</span>
                   <FiArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
                 </a>
               </div>
@@ -302,11 +305,11 @@ const Works = () => {
                       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300" />
                       <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 bg-white/95 dark:bg-black/90 border border-gray-200 dark:border-gray-800 font-mono text-[10px] uppercase tracking-wider text-gray-800 dark:text-gray-200 shadow-sm">
                         <FiShield className="w-3 h-3" />
-                        Verified
+                        {t('works.verified')}
                       </span>
                       <span className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 inline-flex items-center gap-1.5 px-3 py-1.5 bg-black text-white dark:bg-white dark:text-black font-mono text-[10px] uppercase tracking-wider font-semibold shadow-md">
                         <FiFileText className="w-3 h-3" />
-                        Preview PDF
+                        {t('works.previewPdf')}
                       </span>
                     </button>
 
@@ -335,9 +338,9 @@ const Works = () => {
                               rel="noopener noreferrer"
                               aria-label={`Verify ${cert.title} credential`}
                               className="px-2.5 h-9 sm:h-11 border border-gray-300 dark:border-gray-800 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all font-mono text-[10px] uppercase tracking-wider font-semibold cursor-pointer whitespace-nowrap"
-                              title="Verify Credential"
+                              title={t('works.verifyTitle')}
                             >
-                              Verify &#8599;
+                              {t('works.verify')}
                             </a>
                           )}
                           <a
@@ -346,7 +349,7 @@ const Works = () => {
                             rel="noopener noreferrer"
                             aria-label={`Open PDF for ${cert.title}`}
                             className="w-9 h-9 sm:w-11 sm:h-11 border border-gray-300 dark:border-gray-800 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all shrink-0 font-mono text-xs cursor-pointer"
-                            title="Open PDF in New Tab"
+                            title={t('works.openPdfTitle')}
                           >
                             <FiExternalLink className="w-4 h-4 sm:w-5 sm:h-5" />
                           </a>
@@ -354,7 +357,7 @@ const Works = () => {
                       </div>
 
                       <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 line-clamp-2 leading-relaxed mb-3 sm:mb-4">
-                        {cert.description}
+                        {lang === 'id' ? certificateDescriptionsId[cert.id] || cert.description : cert.description}
                       </p>
 
                       {/* Skill Tags */}
@@ -415,7 +418,7 @@ const Works = () => {
                       rel="noopener noreferrer"
                       className="px-3 py-2 border border-gray-300 dark:border-gray-800 font-mono text-[10px] sm:text-xs uppercase tracking-wider font-semibold text-gray-700 dark:text-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
                     >
-                      Verify &#8599;
+                      {t('works.verify')}
                     </a>
                   )}
                   <a
@@ -424,12 +427,12 @@ const Works = () => {
                     rel="noopener noreferrer"
                     className="px-3 py-2 bg-black dark:bg-white text-white dark:text-black font-mono text-[10px] sm:text-xs uppercase tracking-wider font-semibold hover:opacity-80 transition-opacity"
                   >
-                    Open PDF &#8599;
+                    {t('works.openPdf')}
                   </a>
                   <button
                     type="button"
                     onClick={() => setSelectedCert(null)}
-                    aria-label="Close certificate preview"
+                    aria-label={t('works.closePreviewAria')}
                     className="p-2 border border-gray-300 dark:border-gray-800 text-gray-700 dark:text-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-pointer"
                   >
                     <FiX className="w-4 h-4" />

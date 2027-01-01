@@ -15,6 +15,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const Home = () => {
   useEffect(() => {
+    let rafId = null;
     // 1. Detect if the page was reloaded / refreshed (F5 or browser reload)
     const navEntries = performance.getEntriesByType('navigation');
     const isReload = navEntries.length > 0 && navEntries[0].type === 'reload';
@@ -45,11 +46,9 @@ const Home = () => {
           }
         };
 
-        // Trigger on immediate execution and successive animation frames
+        // Run immediately and on next animation frame (avoid fighting uncover animation with delayed timers)
         performScrollToWorks();
-        requestAnimationFrame(performScrollToWorks);
-        setTimeout(performScrollToWorks, 50);
-        setTimeout(performScrollToWorks, 150);
+        rafId = requestAnimationFrame(performScrollToWorks);
       } else {
         window.scrollTo(0, 0);
       }
@@ -90,6 +89,7 @@ const Home = () => {
     });
 
     return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
       ctx.revert();
       window.removeEventListener('beforeunload', handleBeforeUnload);
     };

@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Loader2, CheckCircle2 } from 'lucide-react';
 import SplitLineReveal from '../animations/SplitLineReveal';
+import { useLanguage } from '../../../context/LanguageContext';
 
 const Contact = () => {
+  const { t } = useLanguage();
   const [copied, setCopied] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -39,11 +41,11 @@ const Contact = () => {
         form.reset();
         setTimeout(() => setIsSuccess(false), 3500);
       } else {
-        setErrorMessage(`Unable to send right now. Please email ${email} directly.`);
+        setErrorMessage(t('contact.errorSend')(email));
       }
     } catch (error) {
       console.error(error);
-      setErrorMessage(`Network error. Please email ${email} directly.`);
+      setErrorMessage(t('contact.errorNetwork')(email));
     } finally {
       setIsSubmitting(false);
     }
@@ -66,7 +68,7 @@ const Contact = () => {
         <div className="mb-10 sm:mb-16 md:mb-20 lg:mb-24">
           <div className="flex items-center gap-3 mb-3 sm:mb-5">
             <span className="text-xs sm:text-sm font-mono tracking-widest text-gray-400 uppercase">
-              CONTACT
+              {t('contact.tag')}
             </span>
             <span className="h-[1px] w-12 bg-gray-200 dark:bg-gray-800" />
           </div>
@@ -75,7 +77,7 @@ const Contact = () => {
             as="h2"
             className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-normal font-sans tracking-tight text-gray-900 dark:text-white leading-[1.05]"
           >
-            Say hello.
+            {t('contact.title')}
           </SplitLineReveal>
         </div>
 
@@ -88,7 +90,7 @@ const Contact = () => {
             {/* (EMAIL) Block with Click-to-Copy */}
             <div>
               <span className="text-xs font-mono tracking-widest text-gray-400 uppercase block mb-2 sm:mb-3">
-                (EMAIL)
+                {t('contact.emailTag')}
               </span>
 
               <div
@@ -103,9 +105,9 @@ const Contact = () => {
                 </p>
                 <p className="text-xs font-mono text-gray-400 mt-2 flex items-center gap-1.5 transition-colors group-hover:text-black dark:group-hover:text-white">
                   {copied ? (
-                    <span className="text-black dark:text-white font-bold">Copied to clipboard! ✓</span>
+                    <span className="text-black dark:text-white font-bold">{t('contact.copied')}</span>
                   ) : (
-                    <span>Click to copy.</span>
+                    <span>{t('contact.clickToCopy')}</span>
                   )}
                 </p>
               </div>
@@ -114,7 +116,7 @@ const Contact = () => {
                   href={`mailto:${email}`}
                   className="text-xs font-mono uppercase tracking-wider text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white underline underline-offset-4 transition-colors"
                 >
-                  Send Email &#8599;
+                  {t('contact.sendEmail')}
                 </a>
               </div>
             </div>
@@ -122,20 +124,20 @@ const Contact = () => {
             {/* (AVAILABILITY) Block */}
             <div>
               <span className="text-xs font-mono tracking-widest text-gray-400 uppercase block mb-2 sm:mb-3">
-                (AVAILABILITY)
+                {t('contact.availabilityTag')}
               </span>
               <p className="text-sm sm:text-base font-medium font-sans text-gray-900 dark:text-white">
-                Remote / WFH Preferred (Active D3 Student)
+                {t('contact.availabilityMain')}
               </p>
               <p className="text-xs font-mono text-gray-500 dark:text-gray-400 mt-1">
-                Open to Part-Time, Internship &amp; Freelance &middot; Bandung (UTC+7)
+                {t('contact.availabilitySub')}
               </p>
             </div>
 
             {/* (ELSEWHERE) Block */}
             <div>
               <span className="text-xs font-mono tracking-widest text-gray-400 uppercase block mb-3 sm:mb-4">
-                (ELSEWHERE)
+                {t('contact.elsewhereTag')}
               </span>
 
               <ul className="space-y-2.5 sm:space-y-3 font-sans text-sm sm:text-base md:text-lg font-medium">
@@ -167,14 +169,14 @@ const Contact = () => {
                   htmlFor="contact-name"
                   className="block text-[11px] sm:text-xs font-mono tracking-widest uppercase text-gray-500 dark:text-gray-400 mb-1.5 sm:mb-2"
                 >
-                  YOUR NAME
+                  {t('contact.nameLabel')}
                 </label>
                 <input
                   id="contact-name"
                   name="name"
                   required
                   type="text"
-                  placeholder="Your name"
+                  placeholder={t('contact.namePlaceholder')}
                   className="w-full bg-transparent border-b border-gray-300 dark:border-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400/70 pb-2.5 sm:pb-3 pt-1 text-sm sm:text-base md:text-lg focus:outline-none focus:border-black dark:focus:border-white transition-colors duration-200 rounded-none"
                 />
               </div>
@@ -185,14 +187,14 @@ const Contact = () => {
                   htmlFor="contact-email"
                   className="block text-[11px] sm:text-xs font-mono tracking-widest uppercase text-gray-500 dark:text-gray-400 mb-1.5 sm:mb-2"
                 >
-                  EMAIL ADDRESS
+                  {t('contact.emailLabel')}
                 </label>
                 <input
                   id="contact-email"
                   name="email"
                   required
                   type="email"
-                  placeholder="you@company.com"
+                  placeholder={t('contact.emailPlaceholder')}
                   className="w-full bg-transparent border-b border-gray-300 dark:border-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400/70 pb-2.5 sm:pb-3 pt-1 text-sm sm:text-base md:text-lg focus:outline-none focus:border-black dark:focus:border-white transition-colors duration-200 rounded-none"
                 />
               </div>
@@ -203,14 +205,14 @@ const Contact = () => {
                   htmlFor="contact-message"
                   className="block text-[11px] sm:text-xs font-mono tracking-widest uppercase text-gray-500 dark:text-gray-400 mb-1.5 sm:mb-2"
                 >
-                  TELL ME ABOUT THE PROJECT
+                  {t('contact.messageLabel')}
                 </label>
                 <textarea
                   id="contact-message"
                   name="message"
                   required
                   rows={4}
-                  placeholder="Share a brief about your website, role, or timeline..."
+                  placeholder={t('contact.messagePlaceholder')}
                   className="w-full bg-transparent border-b border-gray-300 dark:border-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400/70 pb-2.5 sm:pb-3 pt-1 text-sm sm:text-base md:text-lg focus:outline-none focus:border-black dark:focus:border-white transition-colors duration-200 resize-none rounded-none"
                 />
               </div>
@@ -233,7 +235,7 @@ const Contact = () => {
                         className="flex items-center gap-2"
                       >
                         <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>SENDING...</span>
+                        <span>{t('contact.sendingBtn')}</span>
                       </motion.div>
                     ) : isSuccess ? (
                       <motion.div
@@ -244,10 +246,10 @@ const Contact = () => {
                         className="flex items-center gap-2 text-white dark:text-black font-bold"
                       >
                         <CheckCircle2 className="w-4 h-4" />
-                        <span>MESSAGE SENT!</span>
+                        <span>{t('contact.sentBtn')}</span>
                       </motion.div>
                     ) : (
-                      <span>SEND MESSAGE</span>
+                      <span>{t('contact.sendBtn')}</span>
                     )}
                   </AnimatePresence>
                 </button>

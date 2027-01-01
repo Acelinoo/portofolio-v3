@@ -5,57 +5,61 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * SplitLineReveal: Implements GSAP "Responsive Line Splits on Scroll"
- * Splits text into masked overflow-hidden line spans that smoothly glide up
- * into view as the user scrolls.
+ * SplitLineReveal: Implements GPU-friendly GSAP masked line/word reveals.
+ * - Uses pure 2D transform (`yPercent` + `opacity`) without expensive 3D `rotateX`.
+ * - Tracks `hasRevealedRef` so switching language (updating `children`) never
+ *   causes already-visible text to flash or stall back at opacity 0.
  */
 export const SplitLineReveal = ({
   children,
   as: Component = 'div',
   className = '',
   delay = 0,
-  stagger = 0.08,
-  duration = 0.9,
+  stagger = 0.045,
+  duration = 0.72,
   start = 'top 88%',
 }) => {
   const containerRef = useRef(null);
+  const hasRevealedRef = useRef(false);
 
   useEffect(() => {
     const el = containerRef.current;
-    if (!el) return;
+    if (!el || hasRevealedRef.current) return undefined;
 
     const inners = el.querySelectorAll('.line-split-inner');
-    if (!inners.length) return;
+    if (!inners.length) return undefined;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
         inners,
         {
-          yPercent: 120,
+          yPercent: 110,
           opacity: 0,
-          rotateX: 10,
         },
         {
           yPercent: 0,
           opacity: 1,
-          rotateX: 0,
-          duration: duration,
+          duration,
           ease: 'power3.out',
-          stagger: stagger,
-          delay: delay,
+          stagger,
+          delay,
+          force3D: true,
+          clearProps: 'willChange',
           scrollTrigger: {
             trigger: el,
-            start: start,
-            toggleActions: 'play none none none',
+            start,
+            once: true,
+            onEnter: () => {
+              hasRevealedRef.current = true;
+            },
           },
         }
       );
     }, el);
 
     return () => ctx.revert();
-  }, [delay, stagger, duration, start, children]);
+  }, [delay, stagger, duration, start]);
 
-  // Helper to split text strings into words/lines with overflow-hidden wrappers
   const renderContent = () => {
     if (typeof children === 'string') {
       const words = children.split(' ');
@@ -63,10 +67,10 @@ export const SplitLineReveal = ({
         <span className="inline-block">
           {words.map((word, i) => (
             <span
-              key={i}
-              className="inline-block overflow-hidden align-top mr-[0.28em] py-[1px]"
+              key={`${i}-${word}`}
+              className="inline-block overflow-hidden align-top mr-[0.26em] py-[1px]"
             >
-              <span className="line-split-inner inline-block will-change-transform">
+              <span className="line-split-inner inline-block">
                 {word}
               </span>
             </span>

@@ -1,8 +1,11 @@
 import React from 'react';
 import { FiFileText } from 'react-icons/fi';
 import SplitLineReveal from '../animations/SplitLineReveal';
+import { useLanguage } from '../../../context/LanguageContext';
 
 const About = () => {
+  const { t } = useLanguage();
+
   return (
     <div className="relative w-full flex items-center justify-center bg-black text-white py-20 md:py-28 lg:py-36 px-4 sm:px-6 overflow-hidden">
       {/* Main Content Area */}
@@ -12,11 +15,11 @@ const About = () => {
           {/* Section Tag + Location */}
           <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-6">
             <span className="text-xs sm:text-sm font-mono tracking-widest text-gray-400 uppercase font-semibold">
-              ABOUT
+              {t('about.tag')}
             </span>
             <span className="h-[1px] w-8 bg-gray-700 hidden sm:block" />
             <span className="text-xs font-mono text-gray-400 uppercase tracking-wider">
-              BANDUNG, WEST JAVA, INDONESIA
+              {t('about.location')}
             </span>
           </div>
 
@@ -25,36 +28,36 @@ const About = () => {
             as="h2"
             className="text-2xl sm:text-3xl md:text-4xl lg:text-[38px] xl:text-[42px] font-normal leading-[1.3] md:leading-[1.25] tracking-tight text-white font-sans mb-6"
           >
-            I'm Marchelino Kurniawan (Acelino) — a Frontend Developer &amp; Web Designer based in Bandung, Indonesia.
+            {t('about.headline')}
           </SplitLineReveal>
 
           {/* Narrative Paragraphs */}
           <div className="space-y-4 text-sm sm:text-base md:text-lg leading-relaxed text-gray-300 font-sans font-normal max-w-2xl mb-8">
             <SplitLineReveal delay={0.1}>
-              I am pursuing a Diploma 3 (D3) in Informatics Management at Universitas Komputer Indonesia (UNIKOM, Oct 2024 – Sep 2027) following a vocational Software Engineering background at SMK Yadika Soreang. Previously, I completed a one-year remote internship as a Junior Web Developer at PT Nusantech (Aug 2023 – Aug 2024), contributing to a Hotel Booking &amp; Reservation System across UI/UX implementation, web components, testing, and backend/database integration.
+              {t('about.p1')}
             </SplitLineReveal>
             <SplitLineReveal delay={0.2}>
-              Currently, I work part-time as a Frontend Developer at Gerobaklink (May 2026 – Present) while building responsive websites, e-commerce storefronts, and interactive web applications. I specialize in HTML5, CSS3, JavaScript, TypeScript, React, Next.js, and Tailwind CSS—backed by SQL and networking fundamentals, clean UI/UX craft, and AI-assisted workflows—and I am currently prioritizing remote / WFH opportunities (part-time, internship, or freelance) while completing my D3 degree.
+              {t('about.p2')}
             </SplitLineReveal>
           </div>
 
           {/* 2x2 Scannable Summary Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-5 border-y border-gray-800 font-mono text-xs">
             <div className="flex flex-col gap-1">
-              <span className="text-[10px] tracking-widest text-gray-500 uppercase">CORE ROLE</span>
-              <span className="text-gray-200 font-semibold">Frontend Dev · Web Design · UI/UX</span>
+              <span className="text-[10px] tracking-widest text-gray-500 uppercase">{t('about.roleLabel')}</span>
+              <span className="text-gray-200 font-semibold">{t('about.roleValue')}</span>
             </div>
             <div className="flex flex-col gap-1">
-              <span className="text-[10px] tracking-widest text-gray-500 uppercase">EXPERIENCE</span>
-              <span className="text-gray-200 font-semibold">PT Nusantech (1 Yr) · Gerobaklink</span>
+              <span className="text-[10px] tracking-widest text-gray-500 uppercase">{t('about.expLabel')}</span>
+              <span className="text-gray-200 font-semibold">{t('about.expValue')}</span>
             </div>
             <div className="flex flex-col gap-1">
-              <span className="text-[10px] tracking-widest text-gray-500 uppercase">TECH &amp; IT</span>
-              <span className="text-gray-200 font-semibold">React · Next.js · SQL · CCNA Intro</span>
+              <span className="text-[10px] tracking-widest text-gray-500 uppercase">{t('about.techLabel')}</span>
+              <span className="text-gray-200 font-semibold">{t('about.techValue')}</span>
             </div>
             <div className="flex flex-col gap-1">
-              <span className="text-[10px] tracking-widest text-gray-500 uppercase">AVAILABILITY</span>
-              <span className="text-gray-200 font-semibold">Remote / WFH Preferred · Active D3 Student</span>
+              <span className="text-[10px] tracking-widest text-gray-500 uppercase">{t('about.availLabel')}</span>
+              <span className="text-gray-200 font-semibold">{t('about.availValue')}</span>
             </div>
           </div>
         </div>
@@ -95,7 +98,7 @@ const About = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="group/cv relative flex items-center justify-between px-4 py-3 bg-white text-black hover:bg-gray-200 transition-all duration-300 shadow-md font-mono"
-              title="View & Download Curriculum Vitae"
+              title={t('about.cvTitle')}
             >
               <div className="flex items-center gap-2.5">
                 <FiFileText className="w-4 h-4 text-black shrink-0" />

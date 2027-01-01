@@ -2,12 +2,15 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiArrowUpRight, FiArrowLeft, FiSun, FiMoon } from 'react-icons/fi';
 import { useProjects } from '../../context/ProjectsContext';
+import { useLanguage } from '../../context/LanguageContext';
+import { projectDescriptionsId } from '../../data/translations';
 import { useTransitionNavigate } from '../components/animations/TransitionContext';
 import { useTheme } from '../components/theme/ThemeContext';
 import SplitLineReveal from '../components/animations/SplitLineReveal';
 import Footer from '../components/footer/footer';
 import Sidebar from '../components/sidebar/sidebar';
 import ProjectMediaPreview from '../components/works/ProjectMediaPreview';
+import LanguageToggle from '../components/ui/LanguageToggle';
 
 const categories = ['ALL', 'WEB APP', 'LANDING PAGE', 'ECOMMERCE'];
 
@@ -16,6 +19,7 @@ const WorksPage = () => {
   const navigateWithTransition = useTransitionNavigate();
   const { theme, toggleTheme } = useTheme();
   const { projects } = useProjects();
+  const { lang, t } = useLanguage();
 
   // Scroll to top on mount
   useEffect(() => {
@@ -53,18 +57,20 @@ const WorksPage = () => {
             className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono uppercase tracking-widest text-gray-900 dark:text-white hover:opacity-60 transition-opacity cursor-pointer"
           >
             <FiArrowLeft className="w-4 h-4" />
-            <span>Return to Home</span>
+            <span>{t('worksPage.backHome')}</span>
           </a>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
             <span className="font-mono text-xs text-gray-400 uppercase tracking-widest hidden sm:inline-block">
-              {projects.length} TOTAL PROJECTS
+              {t('worksPage.totalProjects')(projects.length)}
             </span>
+
+            <LanguageToggle />
 
             <button
               onClick={toggleTheme}
               className="p-1.5 text-base hover:opacity-70 transition-opacity cursor-pointer text-gray-900 dark:text-white"
-              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              aria-label={theme === 'dark' ? t('nav.switchToLight') : t('nav.switchToDark')}
             >
               {theme === 'dark' ? <FiSun /> : <FiMoon />}
             </button>
@@ -79,7 +85,7 @@ const WorksPage = () => {
         <div className="mb-12 sm:mb-16 md:mb-20">
           <div className="flex items-center gap-3 mb-4 sm:mb-6">
             <span className="text-xs sm:text-sm font-mono tracking-widest text-gray-400 uppercase font-semibold">
-              (ALL WORKS ARCHIVE — {projects.length} WORKS)
+              {t('worksPage.tag')(projects.length)}
             </span>
             <span className="h-[1px] w-12 bg-gray-200 dark:bg-gray-800" />
           </div>
@@ -88,11 +94,11 @@ const WorksPage = () => {
             as="h1"
             className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-normal font-sans tracking-tight text-gray-900 dark:text-white leading-[1.05] mb-6 sm:mb-8"
           >
-            All Selected works.
+            {t('worksPage.title')}
           </SplitLineReveal>
 
           <p className="text-base sm:text-xl text-gray-600 dark:text-gray-300 font-sans max-w-3xl leading-relaxed mb-8 sm:mb-10">
-            A comprehensive index of web applications, client solutions, e-commerce systems, and digital platforms engineered by Marchelino Kurniawan (Acelino).
+            {t('worksPage.subtitle')}
           </p>
 
           {/* Category Filter Pills */}
@@ -115,7 +121,7 @@ const WorksPage = () => {
                   }`}
                   aria-pressed={isActive}
                 >
-                  <span>{cat}</span>
+                  <span>{cat === 'ALL' ? t('worksPage.allFilter') : cat}</span>
                   <span className={`text-[10px] ${isActive ? 'opacity-70' : 'text-gray-400'}`}>
                     ({count})
                   </span>
@@ -188,9 +194,9 @@ const WorksPage = () => {
                           rel="noopener noreferrer"
                           aria-label={`Open live website for ${project.title}`}
                           className="px-2.5 h-9 sm:h-11 border border-gray-300 dark:border-gray-800 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all font-mono text-[10px] uppercase tracking-wider font-semibold cursor-pointer whitespace-nowrap"
-                          title="Open Live Website"
+                          title={t('works.openLiveTitle')}
                         >
-                          Live &#8599;
+                          {t('works.liveLabel')}
                         </a>
                       )}
                       <a
@@ -198,7 +204,7 @@ const WorksPage = () => {
                         onClick={(e) => handleProjectClick(e, project.slug)}
                         aria-label={`Read case study for ${project.title}`}
                         className="w-9 h-9 sm:w-11 sm:h-11 border border-gray-300 dark:border-gray-800 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all shrink-0 font-mono text-xs cursor-pointer"
-                        title="View Case Study"
+                        title={t('works.viewCaseStudyTitle')}
                       >
                         <FiArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5" />
                       </a>
@@ -206,7 +212,7 @@ const WorksPage = () => {
                   </div>
 
                   <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 line-clamp-2 leading-relaxed mb-3 sm:mb-4">
-                    {project.description}
+                    {lang === 'id' ? projectDescriptionsId[project.slug] || project.description : project.description}
                   </p>
 
                   {/* Tech Tags */}

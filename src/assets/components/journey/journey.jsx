@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiArrowUpRight, FiMinus, FiPlus, FiAward } from 'react-icons/fi';
 import SplitLineReveal from '../animations/SplitLineReveal';
+import { useLanguage } from '../../../context/LanguageContext';
 
 const journeyData = [
   {
@@ -160,8 +161,98 @@ const categoryBadgeStyles = {
     'bg-gray-900 text-white dark:bg-gray-100 dark:text-gray-900 border border-gray-800 dark:border-gray-200 font-semibold',
 };
 
+const journeyDataId = {
+  '2026': {
+    headline: 'Desain Web, Pengembangan Frontend & Kerja Remote',
+    summary: 'Gerobaklink (Frontend Developer Paruh Waktu) • Proyek Web UMKM Mandiri • Sertifikasi MySkill',
+    items: [
+      {
+        period: 'Mei 2026 – Sekarang',
+        description:
+          'Membangun website bisnis dan landing page responsif menggunakan React, Tailwind CSS, serta praktik frontend bersih yang berfokus pada hierarki visual dan kenyamanan lintas perangkat.',
+      },
+      {
+        period: '2024 – Sekarang',
+        description:
+          "Merancang dan men-deploy website serta aplikasi web responsif untuk desktop maupun mobile—termasuk Skyscape Caffe, Bokis Soreang, Acelino's Store, dan ISS Tracker—menggunakan HTML5, CSS3, Tailwind CSS, React, Next.js, serta alur kerja berbantuan AI.",
+      },
+      {
+        period: '24 Des 2026',
+        linkLabel: 'Lihat Sertifikat',
+        description:
+          'Menyelesaikan kursus e-learning Website Development Fundamental mencakup fondasi front-end development dan jalur karier web (ID: MS-20261224-2Qtu4y8SA1nWQGtSmrAN & MS-20261224-OmgCO75fHoH2z84pTOOG).',
+      },
+    ],
+  },
+  '2025': {
+    headline: 'Sertifikasi Teknis Terverifikasi & Dukungan Remote',
+    summary: 'Cisco CCNA: Introduction to Networks • Dicoding SQL • CharshafHijab (Remote)',
+    items: [
+      {
+        period: '7 Agu 2025',
+        linkLabel: 'Lihat Sertifikat',
+        description:
+          'Menyelesaikan materi Cisco Networking Academy mencakup dasar jaringan komputer, pengalamatan IP, prinsip routing, dan arsitektur jaringan.',
+      },
+      {
+        period: 'Apr 2025 – Apr 2028',
+        linkLabel: 'Verifikasi Sertifikat',
+        description:
+          'Sertifikasi terverifikasi mengenai dasar basis data relasional dan kueri Structured Query Language (SQL).',
+      },
+      {
+        period: 'Mar 2025 – Mar 2026',
+        description:
+          'Mendukung operasional live-selling jarak jauh terjadwal dengan kedisiplinan waktu, keandalan kerja remote, dan komunikasi yang jelas kepada pelanggan.',
+      },
+    ],
+  },
+  '2024': {
+    headline: 'Pendidikan Diploma 3 & Fundamental Web Terverifikasi',
+    summary: 'UNIKOM (D3 Manajemen Informatika) • Dicoding Pemrograman Web',
+    items: [
+      {
+        period: 'Okt 2024 – Sep 2027 (Target)',
+        linkLabel: 'Situs Resmi',
+        description:
+          'Menempuh pendidikan Diploma 3 (D3) Manajemen Informatika sambil menerapkan desain web responsif, UI/UX, dan rekayasa frontend pada proyek nyata.',
+      },
+      {
+        period: 'Okt 2024 – Okt 2027',
+        linkLabel: 'Verifikasi Sertifikat',
+        description:
+          'Sertifikasi terverifikasi dalam HTML5 semantik, sistem layout CSS3, dan dasar pengembangan web responsif.',
+      },
+    ],
+  },
+  '2023': {
+    headline: 'Magang Pengembangan Web Jarak Jauh 1 Tahun',
+    summary: 'PT Nusantech — Junior Web Developer (Magang / PKL)',
+    items: [
+      {
+        period: 'Agu 2023 – Agu 2024 · Remote',
+        description:
+          'Menyelesaikan magang jarak jauh selama satu tahun dalam pengembangan Sistem Pemesanan & Reservasi Hotel—mencakup implementasi UI/UX, halaman & komponen web, pengujian/debugging fungsional, serta integrasi backend/basis data.',
+      },
+    ],
+  },
+  '2021': {
+    headline: 'Fondasi Kejuruan Rekayasa Perangkat Lunak',
+    summary: 'SMK Yadika Soreang — Rekayasa Perangkat Lunak (RPL)',
+    items: [
+      {
+        period: 'Jul 2021 – Jun 2024',
+        linkLabel: 'Situs Resmi',
+        description:
+          'Membangun fondasi rekayasa perangkat lunak, HTML/CSS/JavaScript, SQL dasar, dan pemrograman web praktis selama tiga tahun pendidikan kejuruan.',
+      },
+    ],
+  },
+};
+
 const Journey = () => {
   const [activeYear, setActiveYear] = useState('2026');
+  const { lang, t } = useLanguage();
 
   const toggleYear = (year) => {
     setActiveYear((prev) => (prev === year ? null : year));
@@ -177,7 +268,7 @@ const Journey = () => {
         <div className="mb-12 md:mb-16">
           <div className="flex items-center gap-3 mb-3">
             <span className="text-xs sm:text-sm font-mono font-bold tracking-widest text-gray-500 dark:text-gray-400 uppercase">
-              // 02 JOURNEY (2021 — 2026)
+              {t('journey.tag')}
             </span>
             <span className="h-[1px] w-12 bg-gray-300 dark:bg-gray-700" />
           </div>
@@ -186,14 +277,14 @@ const Journey = () => {
               as="h2"
               className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-gray-900 dark:text-white font-display uppercase"
             >
-              Career &amp; Growth
+              {t('journey.title')}
             </SplitLineReveal>
             <SplitLineReveal
               as="p"
               delay={0.15}
               className="text-xs sm:text-sm md:text-base text-gray-600 dark:text-gray-400 max-w-lg font-sans font-medium leading-relaxed"
             >
-              A reverse-chronological record of education, remote &amp; industry experience, and verified certifications.
+              {t('journey.subtitle')}
             </SplitLineReveal>
           </div>
         </div>
@@ -202,6 +293,9 @@ const Journey = () => {
         <div className="border-y border-gray-200 dark:border-gray-800 divide-y divide-gray-200 dark:divide-gray-800">
           {journeyData.map((period) => {
             const isOpen = activeYear === period.year;
+            const idPeriod = lang === 'id' ? journeyDataId[period.id] : null;
+            const headline = idPeriod?.headline || period.headline;
+            const summary = idPeriod?.summary || period.summary;
 
             return (
               <div
@@ -238,14 +332,14 @@ const Journey = () => {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2.5 flex-wrap">
                         <span className="text-base sm:text-lg font-bold font-heading text-gray-900 dark:text-gray-100 tracking-tight">
-                          {period.headline}
+                          {headline}
                         </span>
                         <span className="text-[11px] font-mono uppercase px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400">
-                          {period.items.length} {period.items.length > 1 ? 'Milestones' : 'Milestone'}
+                          {period.items.length} {period.items.length > 1 ? t('journey.milestonePlural') : t('journey.milestoneSingular')}
                         </span>
                       </div>
                       <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1 truncate font-medium">
-                        {period.summary}
+                        {summary}
                       </p>
                     </div>
                   </div>
@@ -279,55 +373,63 @@ const Journey = () => {
                     >
                       <div className="px-2 sm:px-4 pb-8 sm:pb-10 pt-2">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-                          {period.items.map((item, itemIdx) => (
-                            <div
-                              key={itemIdx}
-                              className="p-5 sm:p-6 bg-gray-50/60 dark:bg-gray-900/40 border-l-2 border-black dark:border-white flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5"
-                            >
-                              <div>
-                                <div className="flex items-center justify-between gap-2 mb-3">
-                                  <span
-                                    className={`text-[10px] sm:text-[11px] uppercase tracking-wider px-2.5 py-1 inline-flex items-center gap-1.5 ${
-                                      categoryBadgeStyles[item.category] ||
-                                      'bg-gray-100 dark:bg-gray-800'
-                                    }`}
-                                  >
-                                    {item.isBadge && <FiAward className="w-3 h-3 shrink-0" />}
-                                    <span>{item.category}</span>
-                                  </span>
-                                  <span className="text-xs font-mono text-gray-500 dark:text-gray-400 font-medium text-right">
-                                    {item.period}
-                                  </span>
+                          {period.items.map((item, itemIdx) => {
+                            const idItem = idPeriod?.items?.[itemIdx];
+                            const itemPeriod = idItem?.period || item.period;
+                            const itemDesc = idItem?.description || item.description;
+                            const itemLinkLabel = idItem?.linkLabel || item.linkLabel || t('journey.defaultLinkLabel');
+                            const categoryLabel = t(`journey.categories.${item.category}`) || item.category;
+
+                            return (
+                              <div
+                                key={itemIdx}
+                                className="p-5 sm:p-6 bg-gray-50/60 dark:bg-gray-900/40 border-l-2 border-black dark:border-white flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5"
+                              >
+                                <div>
+                                  <div className="flex items-center justify-between gap-2 mb-3">
+                                    <span
+                                      className={`text-[10px] sm:text-[11px] uppercase tracking-wider px-2.5 py-1 inline-flex items-center gap-1.5 ${
+                                        categoryBadgeStyles[item.category] ||
+                                        'bg-gray-100 dark:bg-gray-800'
+                                      }`}
+                                    >
+                                      {item.isBadge && <FiAward className="w-3 h-3 shrink-0" />}
+                                      <span>{categoryLabel}</span>
+                                    </span>
+                                    <span className="text-xs font-mono text-gray-500 dark:text-gray-400 font-medium text-right">
+                                      {itemPeriod}
+                                    </span>
+                                  </div>
+
+                                  <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white leading-snug mb-1">
+                                    {item.organization}
+                                  </h3>
+                                  <p className="text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2.5">
+                                    {item.role || item.type}
+                                  </p>
+
+                                  <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                                    {itemDesc}
+                                  </p>
                                 </div>
 
-                                <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white leading-snug mb-1">
-                                  {item.organization}
-                                </h3>
-                                <p className="text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2.5">
-                                  {item.role || item.type}
-                                </p>
-
-                                <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-                                  {item.description}
-                                </p>
+                                {item.link && (
+                                  <div className="mt-4 pt-3 border-t border-gray-200/50 dark:border-gray-800/80 flex items-center justify-end">
+                                    <a
+                                      href={item.link}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      aria-label={`${itemLinkLabel} for ${item.organization}`}
+                                      className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-black dark:text-white hover:underline underline-offset-4"
+                                    >
+                                      <span>{itemLinkLabel}</span>
+                                      <FiArrowUpRight className="w-3.5 h-3.5" />
+                                    </a>
+                                  </div>
+                                )}
                               </div>
-
-                              {item.link && (
-                                <div className="mt-4 pt-3 border-t border-gray-200/50 dark:border-gray-800/80 flex items-center justify-end">
-                                  <a
-                                    href={item.link}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label={`${item.linkLabel || 'Official Website'} for ${item.organization}`}
-                                    className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-black dark:text-white hover:underline underline-offset-4"
-                                  >
-                                    <span>{item.linkLabel || 'Official Website'}</span>
-                                    <FiArrowUpRight className="w-3.5 h-3.5" />
-                                  </a>
-                                </div>
-                              )}
-                            </div>
-                          ))}
+                            );
+                          })}
                         </div>
                       </div>
                     </motion.div>

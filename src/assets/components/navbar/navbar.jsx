@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiSun, FiMoon, FiChevronDown, FiChevronUp } from 'react-icons/fi';
 import { useTheme } from '../theme/ThemeContext';
+import { useLanguage } from '../../../context/LanguageContext';
+import LanguageToggle from '../ui/LanguageToggle';
 
 const navContainerVariants = {
   hidden: { 
@@ -34,6 +36,7 @@ const Navbar = () => {
   const [showNavbar, setShowNavbar] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
+  const { t } = useLanguage();
   const lastScrollY = useRef(0);
   const showNavbarRef = useRef(false);
   const dropdownRef = useRef(null);
@@ -87,15 +90,15 @@ const Navbar = () => {
 
   // Primary 4 links visible everywhere (Mobile + Desktop)
   const primaryLinks = [
-    { name: 'Home', href: '/' },
-    { name: 'About', href: '/#about' },
-    { name: 'Journey', href: '/#journey' },
-    { name: 'Works', href: '/#works' },
+    { name: t('nav.home'), href: '/' },
+    { name: t('nav.about'), href: '/#about' },
+    { name: t('nav.journey'), href: '/#journey' },
+    { name: t('nav.works'), href: '/#works' },
   ];
 
   // Secondary links (Visible in dropdown on mobile, inline on desktop)
   const secondaryLinks = [
-    { name: 'Contact', href: '/#contact' },
+    { name: t('nav.contact'), href: '/#contact' },
   ];
 
   return (
@@ -137,9 +140,9 @@ const Navbar = () => {
           onClick={() => setDropdownOpen((prev) => !prev)}
           className="text-xs font-bold uppercase tracking-wider flex items-center gap-1 cursor-pointer bg-transparent border-0 text-white p-0"
           aria-expanded={dropdownOpen}
-          aria-label="Toggle navigation menu dropdown"
+          aria-label={t('nav.toggleMenu')}
         >
-          <span>More</span>
+          <span>{t('nav.more')}</span>
           {dropdownOpen ? (
             <FiChevronUp className="w-3.5 h-3.5" />
           ) : (
@@ -172,13 +175,18 @@ const Navbar = () => {
         </AnimatePresence>
       </div>
 
+      {/* Language Switcher (EN / ID) */}
+      <motion.div variants={navItemVariants} className="flex items-center">
+        <LanguageToggle variant="nav" />
+      </motion.div>
+
       {/* Theme Mode Toggle Button */}
       <motion.button
         variants={navItemVariants}
         onClick={toggleTheme}
         className="text-sm sm:text-base md:text-lg hover:-translate-y-0.5 transition-transform relative cursor-pointer flex items-center justify-center p-0 bg-transparent border-0 text-white shrink-0"
-        aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-        title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+        aria-label={theme === 'dark' ? t('nav.switchToLight') : t('nav.switchToDark')}
+        title={theme === 'dark' ? t('nav.switchToLight') : t('nav.switchToDark')}
       >
         {theme === 'dark' ? (
           <FiSun className="transition-transform duration-300" />

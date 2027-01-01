@@ -1,7 +1,9 @@
 import React from 'react';
 import { FiArrowUp } from 'react-icons/fi';
+import { useLanguage } from '../../../context/LanguageContext';
 
 const Footer = () => {
+  const { t } = useLanguage();
   const socialLinks = [
     { name: 'LinkedIn', url: 'https://www.linkedin.com/in/marchelino-kurniawan/' },
     { name: 'GitHub', url: 'https://github.com/Acelinoo' },
@@ -24,17 +26,17 @@ const Footer = () => {
         <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-xs sm:text-sm font-mono text-gray-500 dark:text-gray-400 text-center md:text-left">
           <span>© 2026 Marchelino Kurniawan.</span>
           <span className="hidden sm:inline-block text-gray-300 dark:text-gray-700">•</span>
-          <span className="uppercase tracking-wider">Bandung, West Java, ID</span>
+          <span className="uppercase tracking-wider">{t('footer.location')}</span>
         </div>
 
         {/* Back to Top Button (Strict Monochrome & Editorial Style) */}
         <button
           onClick={scrollToTop}
           type="button"
-          aria-label="Scroll back to top of page"
+          aria-label={t('footer.backToTopAria')}
           className="group inline-flex items-center gap-2 px-5 py-2.5 border border-gray-300 dark:border-gray-800 hover:border-black dark:hover:border-white bg-transparent text-gray-900 dark:text-white font-mono text-xs uppercase tracking-widest transition-all duration-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black cursor-pointer shadow-sm"
         >
-          <span>BACK TO TOP</span>
+          <span>{t('footer.backToTop')}</span>
           <FiArrowUp className="w-3.5 h-3.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
         </button>
 

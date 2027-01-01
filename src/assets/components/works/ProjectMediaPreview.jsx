@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { FiPause, FiPlay } from 'react-icons/fi';
+import { useLanguage } from '../../../context/LanguageContext';
 
 const getPrefersReducedMotion = () => {
   if (typeof window === 'undefined' || !window.matchMedia) return false;
@@ -14,6 +15,7 @@ const ProjectMediaPreview = ({
   priority = false,
   className = '',
 }) => {
+  const { t } = useLanguage();
   const containerRef = useRef(null);
   const videoRef = useRef(null);
   const resetTimerRef = useRef(null);
@@ -221,10 +223,10 @@ const ProjectMediaPreview = ({
               {isPlaying ? (
                 <>
                   <span className="w-1.5 h-1.5 rounded-full bg-white dark:bg-black animate-pulse" />
-                  PREVIEW
+                  {t('mediaPreview.preview')}
                 </>
               ) : (
-                'LOADING...'
+                t('mediaPreview.loading')
               )}
             </span>
           )}
@@ -236,18 +238,18 @@ const ProjectMediaPreview = ({
         <button
           type="button"
           onClick={handleTogglePlayPause}
-          aria-label={userPaused ? 'Play preview video' : 'Pause preview video'}
+          aria-label={userPaused ? t('mediaPreview.playAria') : t('mediaPreview.pauseAria')}
           className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 bg-black/80 hover:bg-black dark:bg-white/90 dark:hover:bg-white text-white dark:text-black border border-white/15 dark:border-black/15 font-mono text-[10px] sm:text-xs uppercase tracking-wider font-semibold transition-colors cursor-pointer backdrop-blur-sm"
         >
           {userPaused ? (
             <>
               <FiPlay className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-              <span>Play</span>
+              <span>{t('mediaPreview.play')}</span>
             </>
           ) : (
             <>
               <FiPause className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-              <span>Pause</span>
+              <span>{t('mediaPreview.pause')}</span>
             </>
           )}
         </button>

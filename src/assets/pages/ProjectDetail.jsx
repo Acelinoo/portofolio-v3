@@ -2,17 +2,21 @@ import React, { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { FiArrowLeft, FiArrowUpRight, FiSun, FiMoon } from 'react-icons/fi';
 import { useProjects } from '../../context/ProjectsContext';
+import { useLanguage } from '../../context/LanguageContext';
+import { projectDescriptionsId } from '../../data/translations';
 import { useTheme } from '../components/theme/ThemeContext';
 import { useTransitionNavigate } from '../components/animations/TransitionContext';
 import SplitLineReveal from '../components/animations/SplitLineReveal';
 import Footer from '../components/footer/footer';
 import ProjectMediaPreview from '../components/works/ProjectMediaPreview';
+import LanguageToggle from '../components/ui/LanguageToggle';
 
 const ProjectDetail = () => {
   const { slug } = useParams();
   const navigateWithTransition = useTransitionNavigate();
   const { theme, toggleTheme } = useTheme();
   const { projects, allProjects } = useProjects();
+  const { lang, t } = useLanguage();
 
   // Find project by slug
   const currentIndex = projects.findIndex((p) => p.slug === slug);
@@ -32,15 +36,15 @@ const ProjectDetail = () => {
   if (!project) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-white dark:bg-black text-gray-900 dark:text-white px-6 text-center">
-        <h1 className="text-4xl sm:text-5xl font-bold mb-4 font-sans">Project Not Found</h1>
+        <h1 className="text-4xl sm:text-5xl font-bold mb-4 font-sans">{t('projectDetail.notFoundTitle')}</h1>
         <p className="text-gray-500 mb-8 font-mono text-sm">
-          The project you are looking for does not exist or has been moved.
+          {t('projectDetail.notFoundDesc')}
         </p>
         <button
           onClick={() => navigateWithTransition('/')}
           className="px-6 py-3 bg-black dark:bg-white text-white dark:text-black font-mono text-xs uppercase tracking-widest cursor-pointer"
         >
-          ← Return to Home
+          {t('projectDetail.returnHome')}
         </button>
       </div>
     );
@@ -78,24 +82,26 @@ const ProjectDetail = () => {
             className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono uppercase tracking-widest text-gray-900 dark:text-white hover:opacity-60 transition-opacity cursor-pointer"
           >
             <FiArrowLeft className="w-4 h-4" />
-            <span>All Works</span>
+            <span>{t('projectDetail.allWorks')}</span>
           </a>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
             <a
               href={project.live}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider px-3 py-1.5 border border-black dark:border-white text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all"
             >
-              <span>Live Website</span>
+              <span>{t('projectDetail.liveWebsite')}</span>
               <FiArrowUpRight className="w-3.5 h-3.5" />
             </a>
+
+            <LanguageToggle />
 
             <button
               onClick={toggleTheme}
               className="p-1.5 text-base hover:opacity-70 transition-opacity cursor-pointer text-gray-900 dark:text-white"
-              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              aria-label={theme === 'dark' ? t('nav.switchToLight') : t('nav.switchToDark')}
             >
               {theme === 'dark' ? <FiSun /> : <FiMoon />}
             </button>
@@ -110,7 +116,7 @@ const ProjectDetail = () => {
         <div className="mb-10 sm:mb-14">
           <div className="flex items-center gap-3 mb-4 sm:mb-6">
             <span className="text-xs sm:text-sm font-mono tracking-widest text-gray-400 uppercase font-semibold">
-              (PROJECT — {project.number})
+              ({t('projectDetail.projectTag')} — {project.number})
             </span>
             <span className="h-[1px] w-12 bg-gray-200 dark:bg-gray-800" />
             <span className="text-xs font-mono uppercase tracking-widest text-gray-400 font-semibold">
@@ -130,7 +136,7 @@ const ProjectDetail = () => {
             delay={0.15}
             className="text-base sm:text-xl md:text-2xl text-gray-600 dark:text-gray-300 font-sans font-normal max-w-4xl leading-relaxed"
           >
-            {project.description}
+            {lang === 'id' ? projectDescriptionsId[project.slug] || project.description : project.description}
           </SplitLineReveal>
         </div>
 
@@ -139,7 +145,7 @@ const ProjectDetail = () => {
           {/* Client */}
           <div>
             <span className="text-gray-400 uppercase tracking-widest block mb-1 text-[11px]">
-              CLIENT
+              {t('projectDetail.client')}
             </span>
             <span className="font-semibold text-gray-900 dark:text-white">
               {project.client}
@@ -149,7 +155,7 @@ const ProjectDetail = () => {
           {/* Role */}
           <div>
             <span className="text-gray-400 uppercase tracking-widest block mb-1 text-[11px]">
-              ROLE
+              {t('projectDetail.role')}
             </span>
             <span className="font-semibold text-gray-900 dark:text-white">
               {project.role}
@@ -159,7 +165,7 @@ const ProjectDetail = () => {
           {/* Timeline / Started */}
           <div>
             <span className="text-gray-400 uppercase tracking-widest block mb-1 text-[11px]">
-              TIMELINE
+              {t('projectDetail.timeline')}
             </span>
             <span className="font-semibold text-gray-900 dark:text-white">
               {project.timeline || (project.started ? `Started ${project.started}` : project.year)}
@@ -169,7 +175,7 @@ const ProjectDetail = () => {
           {/* Stack */}
           <div className="col-span-2 sm:col-span-1 lg:col-span-1">
             <span className="text-gray-400 uppercase tracking-widest block mb-1 text-[11px]">
-              STACK
+              {t('projectDetail.stack')}
             </span>
             <span className="font-semibold text-gray-900 dark:text-white">
               {(project.stack || project.tech || []).join(' • ')}
@@ -179,7 +185,7 @@ const ProjectDetail = () => {
           {/* Live */}
           <div className="col-span-2 sm:col-span-2 lg:col-span-1">
             <span className="text-gray-400 uppercase tracking-widest block mb-1 text-[11px]">
-              LIVE DEMO
+              {t('projectDetail.liveDemo')}
             </span>
             <a
               href={project.live}
@@ -187,7 +193,7 @@ const ProjectDetail = () => {
               rel="noopener noreferrer"
               className="font-semibold text-gray-900 dark:text-white hover:opacity-60 transition-opacity inline-flex items-center gap-1 underline underline-offset-4"
             >
-              <span>Visit Website</span>
+              <span>{t('projectDetail.visitWebsite')}</span>
               <FiArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
@@ -216,13 +222,13 @@ const ProjectDetail = () => {
           {/* Column 1: The Brief */}
           <div className="lg:col-span-6 space-y-4">
             <span className="font-mono text-xs uppercase tracking-widest text-gray-400 font-semibold block mb-2">
-              (01) — THE BRIEF
+              {t('projectDetail.briefTag')}
             </span>
             <SplitLineReveal
               as="h2"
               className="text-2xl sm:text-3xl font-bold font-sans tracking-tight text-gray-900 dark:text-white mb-4"
             >
-              Project Overview &amp; Objective
+              {t('projectDetail.briefTitle')}
             </SplitLineReveal>
             <div className="space-y-4">
               {(Array.isArray(project.brief) ? project.brief : [project.brief].filter(Boolean)).map((paragraph, idx) => (
@@ -236,13 +242,13 @@ const ProjectDetail = () => {
           {/* Column 2: Challenge & Solution */}
           <div className="lg:col-span-6 space-y-4">
             <span className="font-mono text-xs uppercase tracking-widest text-gray-400 font-semibold block mb-2">
-              (02) — EXECUTION &amp; CRAFT
+              {t('projectDetail.challengeTag')}
             </span>
             <SplitLineReveal
               as="h2"
               className="text-2xl sm:text-3xl font-bold font-sans tracking-tight text-gray-900 dark:text-white mb-4"
             >
-              Engineering &amp; Architecture
+              {t('projectDetail.challengeTitle')}
             </SplitLineReveal>
             <div className="space-y-4">
               {(Array.isArray(project.challenge) ? project.challenge : [project.challenge].filter(Boolean)).map((paragraph, idx) => (
@@ -258,13 +264,13 @@ const ProjectDetail = () => {
         {Array.isArray(project.features) && project.features.length > 0 && (
           <div className="mb-20 sm:mb-28 border-t border-b border-gray-200 dark:border-gray-800 py-14 sm:py-20">
             <span className="font-mono text-xs uppercase tracking-widest text-gray-400 font-semibold block mb-2">
-              (03) — KEY FEATURES &amp; DELIVERABLES
+              {t('projectDetail.featuresTag')}
             </span>
             <SplitLineReveal
               as="h2"
               className="text-2xl sm:text-3xl font-bold font-sans tracking-tight text-gray-900 dark:text-white mb-8 sm:mb-10"
             >
-              What Was Built
+              {t('projectDetail.featuresTitle')}
             </SplitLineReveal>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
               {project.features.map((feature, idx) => (
@@ -293,7 +299,7 @@ const ProjectDetail = () => {
             className="p-6 sm:p-8 border border-gray-200 dark:border-gray-800 hover:border-black dark:hover:border-white transition-all group block cursor-pointer"
           >
             <span className="font-mono text-xs text-gray-400 uppercase tracking-widest block mb-2">
-              ← PREVIOUS PROJECT
+              {t('projectDetail.prevProject')}
             </span>
             <h3 className="text-xl sm:text-2xl font-bold font-sans text-gray-900 dark:text-white group-hover:opacity-70 transition-opacity">
               {prevProject.title}
@@ -310,7 +316,7 @@ const ProjectDetail = () => {
             className="p-6 sm:p-8 border border-gray-200 dark:border-gray-800 hover:border-black dark:hover:border-white transition-all group block md:text-right cursor-pointer"
           >
             <span className="font-mono text-xs text-gray-400 uppercase tracking-widest block mb-2">
-              NEXT PROJECT →
+              {t('projectDetail.nextProject')}
             </span>
             <h3 className="text-xl sm:text-2xl font-bold font-sans text-gray-900 dark:text-white group-hover:opacity-70 transition-opacity">
               {nextProject.title}
