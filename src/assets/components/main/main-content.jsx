@@ -1,29 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FiSun, FiMoon } from 'react-icons/fi';
-import { useTheme } from '../theme/ThemeContext';
 import { useLanguage } from '../../../context/LanguageContext';
-import LanguageToggle from '../ui/LanguageToggle';
 
 const MainContent = () => {
-  const { theme, toggleTheme } = useTheme();
   const { t } = useLanguage();
 
   return (
     <div className="flex flex-col-reverse md:flex-row items-center justify-center min-h-screen px-6 md:px-8 text-center md:text-left relative overflow-hidden pt-24 md:pt-0 pb-16 md:pb-0">
-      {/* Top-Right Quick Controls (Visible immediately on Hero before scrolling) */}
-      <div className="absolute top-5 right-5 sm:top-6 sm:right-8 z-20 flex items-center gap-2">
-        <LanguageToggle />
-        <button
-          type="button"
-          onClick={toggleTheme}
-          className="p-1.5 border border-gray-300 dark:border-gray-800 bg-white/80 dark:bg-black/80 backdrop-blur-sm text-gray-900 dark:text-white hover:border-black dark:hover:border-white transition-colors cursor-pointer"
-          aria-label={theme === 'dark' ? t('nav.switchToLight') : t('nav.switchToDark')}
-          title={theme === 'dark' ? t('nav.switchToLight') : t('nav.switchToDark')}
-        >
-          {theme === 'dark' ? <FiSun className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <FiMoon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
-        </button>
-      </div>
       {/* Konten Teks */}
       <div className="mt-8 md:mt-0 md:mr-12 z-10">
         {/* Teks Nama dengan Masked Slide-Up (Single H1 for SEO/Accessibility) */}

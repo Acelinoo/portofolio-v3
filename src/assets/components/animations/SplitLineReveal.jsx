@@ -5,18 +5,17 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * SplitLineReveal: Implements GPU-friendly GSAP masked line/word reveals.
- * - Uses pure 2D transform (`yPercent` + `opacity`) without expensive 3D `rotateX`.
- * - Tracks `hasRevealedRef` so switching language (updating `children`) never
- *   causes already-visible text to flash or stall back at opacity 0.
+ * SplitLineReveal: Implements GSAP "Responsive Line Splits on Scroll"
+ * Original animation style preserved; guards against re-hiding already-visible
+ * text when switching language.
  */
 export const SplitLineReveal = ({
   children,
   as: Component = 'div',
   className = '',
   delay = 0,
-  stagger = 0.045,
-  duration = 0.72,
+  stagger = 0.08,
+  duration = 0.9,
   start = 'top 88%',
 }) => {
   const containerRef = useRef(null);
@@ -33,18 +32,18 @@ export const SplitLineReveal = ({
       gsap.fromTo(
         inners,
         {
-          yPercent: 110,
+          yPercent: 120,
           opacity: 0,
+          rotateX: 10,
         },
         {
           yPercent: 0,
           opacity: 1,
+          rotateX: 0,
           duration,
           ease: 'power3.out',
           stagger,
           delay,
-          force3D: true,
-          clearProps: 'willChange',
           scrollTrigger: {
             trigger: el,
             start,
@@ -67,10 +66,10 @@ export const SplitLineReveal = ({
         <span className="inline-block">
           {words.map((word, i) => (
             <span
-              key={`${i}-${word}`}
-              className="inline-block overflow-hidden align-top mr-[0.26em] py-[1px]"
+              key={i}
+              className="inline-block overflow-hidden align-top mr-[0.28em] py-[1px]"
             >
-              <span className="line-split-inner inline-block">
+              <span className="line-split-inner inline-block will-change-transform">
                 {word}
               </span>
             </span>
